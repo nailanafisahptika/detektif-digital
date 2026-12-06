@@ -1,0 +1,3440 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detektif Digital – Modul Literasi Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6fc;
+  --bg-elev: #ffffff;
+  --bg-soft: #ebeefa;
+  --ink: #13142e;
+  --ink-soft: #4e5173;
+  --pri: #5646ff;
+  --pri-soft: rgba(86, 70, 255, 0.11);
+  --sec: #00b8a9;
+  --sec-soft: rgba(0, 184, 169, 0.12);
+  --acc: #ff7043;
+  --acc-soft: rgba(255, 112, 67, 0.12);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --line: rgba(25, 28, 74, 0.1);
+  --line-strong: rgba(25, 28, 74, 0.18);
+  --code-bg: #0f1024;
+  --code-card: #171936;
+  --code-ink: #a5f3fc;
+  --shadow-sm: 0 2px 10px rgba(19, 20, 46, 0.04);
+  --shadow-md: 0 12px 32px rgba(24, 26, 68, 0.08);
+  --shadow-lg: 0 20px 48px rgba(45, 42, 130, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0c1c;
+  --bg-elev: #14162e;
+  --bg-soft: #1d2040;
+  --ink: #eef0ff;
+  --ink-soft: #a1a5cb;
+  --pri: #8176ff;
+  --pri-soft: rgba(129, 118, 255, 0.16);
+  --sec: #2ce3d2;
+  --sec-soft: rgba(44, 227, 210, 0.14);
+  --acc: #ff8a65;
+  --acc-soft: rgba(255, 138, 101, 0.16);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --line: rgba(210, 214, 255, 0.1);
+  --line-strong: rgba(210, 214, 255, 0.2);
+  --code-bg: #070814;
+  --code-card: #101228;
+  --code-ink: #8ef9eb;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
+  --nav-bg: rgba(16, 18, 38, 0.82);
+  color-scheme: dark;
+}
+
+/* Game Arena & Complex LKPD Styles */
+.game-shell {
+  background: linear-gradient(165deg, #11132b 0%, #191d42 100%);
+  color: #eef0ff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid rgba(129, 118, 255, 0.28);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hud-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hud-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-badge.combo { background: rgba(255, 112, 67, 0.22); border-color: rgba(255, 112, 67, 0.5); color: #ffab91; }
+.hud-timer {
+  height: 7px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.hud-timer i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #2ce3d2, #fcd34d, #ff7043);
+  transition: width 0.25s linear;
+}
+.case-file {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.case-type {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(44, 227, 210, 0.16);
+  color: #5eead4;
+  margin-bottom: 8px;
+}
+.token-tray, .token-slot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px dashed rgba(165, 243, 252, 0.3);
+  margin: 10px 0;
+  align-items: center;
+}
+.token-slot { background: rgba(0, 0, 0, 0.38); border-style: solid; border-color: rgba(129, 118, 255, 0.4); }
+.tok-btn {
+  border: 1px solid rgba(165, 243, 252, 0.4);
+  background: rgba(86, 70, 255, 0.24);
+  color: #e0f2fe;
+  padding: 7px 13px;
+  border-radius: 10px;
+  font: 700 13.5px var(--font-mono);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tok-btn:hover { transform: translateY(-2px); background: rgba(86, 70, 255, 0.45); }
+.tok-btn.used { opacity: 0.35; pointer-events: none; }
+.tok-btn.in-slot { background: #2ce3d2; color: #091022; border-color: #2ce3d2; }
+.game-opts { display: grid; gap: 10px; }
+.g-opt {
+  text-align: left;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef0ff;
+  font: 600 14.5px var(--font-sans);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.g-opt:hover:not(:disabled) { border-color: #8176ff; background: rgba(129, 118, 255, 0.18); }
+.g-opt.good { border-color: #2ce3d2; background: rgba(44, 227, 210, 0.18); }
+.g-opt.bad { border-color: #f87171; background: rgba(248, 113, 113, 0.18); }
+.dossier-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 10px 0 14px;
+  font-size: 14px;
+}
+.dossier-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px; opacity: 0.85; }
+.dossier-meta span { background: rgba(0,0,0,0.35); padding: 3px 9px; border-radius: 8px; font-family: var(--font-mono); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-6px); }
+  40%,80% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.36s ease; }
+
+/* Complex LKPD Additions */
+.lkpd-stage {
+  border-top: 4px solid var(--pri);
+  position: relative;
+}
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pri);
+  background: var(--pri-soft);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.role-card .inp { margin: 8px 0 0; padding: 8px 11px; font-size: 13.5px; background: var(--bg-elev); }
+.misi-card { border-left: 5px solid var(--line-strong); }
+.misi-card.solved { border-left-color: var(--sec); }
+.misi-lv {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+}
+.misi-lv.hard { background: var(--acc-soft); color: var(--acc); }
+.misi-lv.mid { background: var(--pri-soft); color: var(--pri); }
+.battle-table td, .battle-table th { padding: 10px; font-size: 13.5px; }
+.battle-table .inp, .battle-table select { margin: 0; padding: 8px 10px; font-size: 13px; }
+.op-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.op-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.op-pill.hit { background: var(--sec-soft); color: var(--sec); border-color: var(--sec); }
+
+/* Confetti Canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+@media print {
+  .topbar, .hero-cta, .fab-top, .toast, #bar, #video, #game, #kuis, .mission-bar, .modal-backdrop { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .card { break-inside: avoid; box-shadow: none !important; border: 1px solid #ccc !important; }
+}
+
+/* Pro Lab Controls, URL X-Ray, Citation, Rubric Calc, Certificate & Modal */
+.sim-selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sim-selects select, .sim-selects input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.34);
+  color: #e2e8f0;
+  font: 600 13px var(--font-mono);
+  outline: none;
+}
+.xray-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.xray-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-soft);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font: 600 12.5px var(--font-mono);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.xray-btn:hover, .xray-btn.on { background: var(--pri); color: #fff; border-color: var(--pri); }
+.xray-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  margin: 10px 0;
+}
+.xray-seg {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.xray-seg small { display: block; font-family: var(--font-sans); font-size: 10.5px; opacity: 0.78; font-weight: 600; }
+.seg-proto { background: var(--sec-soft); color: var(--sec); }
+.seg-sub { background: var(--warn-soft); color: var(--warn); }
+.seg-dom { background: var(--pri-soft); color: var(--pri); }
+.seg-path { background: var(--bg-elev); color: var(--ink-soft); border: 1px solid var(--line); }
+
+.cite-out {
+  background: var(--bg-soft);
+  border: 1px dashed var(--pri);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 14.5px;
+  margin: 10px 0;
+}
+
+.rub-btn {
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 7px 10px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all 0.15s;
+}
+.rub-btn:hover { border-color: var(--pri); }
+.rub-btn.on { background: var(--pri-soft); border-color: var(--pri); font-weight: 700; }
+.eval-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--pri-soft);
+  border: 1px solid rgba(86, 70, 255, 0.25);
+  margin-top: 14px;
+}
+
+.cert-wrap {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+#certCanvas {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+  margin: 16px auto 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 28, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: 150;
+  display: none;
+  place-items: center;
+  padding: 18px;
+}
+.modal-backdrop.open { display: grid; }
+.modal-box {
+  background: var(--bg-elev);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  max-width: 440px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+}
+.chk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  margin: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.7 var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scroll Progress Bar */
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--pri), var(--sec), var(--acc));
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* Sticky Glass Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--pri), var(--sec));
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(86, 70, 255, 0.28);
+}
+.nav-scroll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 2px 0;
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+.nav-scroll a {
+  white-space: nowrap;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  transition: all 0.2s ease;
+}
+.nav-scroll a:hover {
+  color: var(--pri);
+  background: var(--pri-soft);
+}
+.nav-scroll a.active {
+  color: #fff;
+  background: var(--pri);
+  box-shadow: 0 4px 12px rgba(86, 70, 255, 0.28);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.xp-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.xp-pill:hover { transform: translateY(-1px); border-color: var(--pri); }
+.xp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sec);
+  box-shadow: 0 0 8px var(--sec);
+}
+.theme-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.theme-btn:hover { border-color: var(--pri); transform: rotate(10deg); }
+
+/* Hero Section */
+header.hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 12% 18%, rgba(0, 184, 169, 0.36), transparent 45%),
+              radial-gradient(circle at 88% 22%, rgba(255, 112, 67, 0.28), transparent 42%),
+              linear-gradient(135deg, #271f8c 0%, #5646ff 52%, #009c95 100%);
+  color: #fff;
+  padding: 64px 20px 84px;
+}
+header.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-chips, .hero-cta { justify-content: center; }
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  margin: 0 0 16px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, #a5f3fc, #fde68a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  opacity: 0.94;
+  max-width: 560px;
+  margin: 0 0 26px;
+}
+@media (max-width: 860px) { .hero-lead { margin-inline: auto; } }
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--acc), #ff5232);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(255, 82, 50, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(255, 82, 50, 0.42); }
+.btn:active { transform: translateY(0); }
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.22); box-shadow: none; }
+.btn-pri {
+  background: linear-gradient(135deg, var(--pri), #7265ff);
+  box-shadow: 0 8px 20px rgba(86, 70, 255, 0.28);
+}
+.btn-pri:hover { box-shadow: 0 12px 24px rgba(86, 70, 255, 0.38); }
+.btn-sec {
+  background: linear-gradient(135deg, var(--sec), #009c8f);
+  box-shadow: 0 8px 20px rgba(0, 184, 169, 0.26);
+}
+.btn-soft {
+  background: var(--bg-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn-soft:hover { background: var(--line); box-shadow: none; }
+.btn-sm { padding: 8px 15px; font-size: 13.5px; border-radius: 10px; }
+
+.hero-author {
+  margin-top: 22px;
+  font-size: 13.5px;
+  opacity: 0.85;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hero Visual Card (Interactive Preview Dossier) */
+.hero-mock {
+  background: rgba(15, 16, 36, 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(8, 10, 32, 0.45);
+  text-align: left;
+  position: relative;
+}
+.mock-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.mock-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.28); }
+.mock-dots span:nth-child(1) { background: #ff5f56; }
+.mock-dots span:nth-child(2) { background: #ffbd2e; }
+.mock-dots span:nth-child(3) { background: #27c93f; }
+.mock-dots small { margin-left: auto; font-family: var(--font-mono); font-size: 11px; opacity: 0.7; }
+.mock-search {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(165, 243, 252, 0.35);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: #a5f3fc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: #a5f3fc;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.mock-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.mock-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.mock-result {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 12px;
+  border-left: 3px solid var(--sec);
+  font-size: 12.5px;
+}
+.mock-result b { display: block; color: #99f6e4; margin-bottom: 3px; }
+.mock-result span { opacity: 0.78; font-size: 12px; }
+
+/* Main Container */
+main {
+  max-width: 960px;
+  margin: -34px auto 0;
+  padding: 0 18px 80px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Detective Rank Strip */
+.mission-bar {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.mission-rank { display: flex; align-items: center; gap: 12px; }
+.rank-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--pri-soft);
+  color: var(--pri);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.mission-rank small { display: block; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
+.mission-rank strong { font-size: 16px; }
+.mission-meter { flex: 1 1 240px; max-width: 380px; }
+.mission-meter-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--ink-soft); }
+
+/* Sections & Headings */
+section {
+  margin-top: 56px;
+  scroll-margin-top: 84px;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--pri-soft);
+  color: var(--pri);
+  border: 1px solid rgba(86, 70, 255, 0.22);
+  border-radius: 99px;
+  font-weight: 800;
+  padding: 4px 13px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(24px, 3.5vw, 31px);
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+h3 {
+  font-size: 18.5px;
+  margin: 28px 0 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sub { color: var(--ink-soft); margin: 6px 0 18px; }
+
+/* Cards & Grids */
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 14px 0;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+/* Goal Cards */
+.goal-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  margin: 0;
+}
+.goal-card:hover { transform: translateY(-3px); border-color: var(--sec); box-shadow: var(--shadow-md); }
+.goal-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--sec-soft);
+  color: var(--sec);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Callouts / Tips */
+.tip {
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin: 18px 0;
+  background: var(--acc-soft);
+  border: 1px solid rgba(255, 112, 67, 0.25);
+  border-left: 5px solid var(--acc);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.tip.ok {
+  background: var(--sec-soft);
+  border-color: rgba(0, 184, 169, 0.25);
+  border-left-color: var(--sec);
+}
+.tip.info {
+  background: var(--pri-soft);
+  border-color: rgba(86, 70, 255, 0.25);
+  border-left-color: var(--pri);
+}
+.tip-ico { font-size: 20px; line-height: 1.3; flex-shrink: 0; }
+
+/* Tables */
+.tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-sm);
+  margin: 14px 0;
+}
+table { border-collapse: collapse; width: 100%; min-width: 500px; }
+th {
+  background: var(--bg-soft);
+  color: var(--ink);
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--line-strong);
+}
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 14.5px;
+}
+tr:last-child td { border-bottom: 0; }
+tr:hover td { background: rgba(86, 70, 255, 0.025); }
+
+code, .q { font-family: var(--font-mono); }
+code {
+  background: var(--pri-soft);
+  color: var(--pri);
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+.copy-code {
+  cursor: pointer;
+  border: 1px dashed rgba(86, 70, 255, 0.35);
+  transition: all 0.15s;
+}
+.copy-code:hover { background: var(--pri); color: #fff; }
+
+/* Interactive 3-State Flip Cards */
+.flip-card {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 158px;
+  border: 2px solid var(--line);
+}
+.flip-card:hover { border-color: var(--pri); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.flip-card.flipped-1 { border-color: var(--pri); background: linear-gradient(145deg, var(--bg-elev), var(--pri-soft)); }
+.flip-card.flipped-2 { border-color: var(--sec); background: linear-gradient(145deg, var(--bg-elev), var(--sec-soft)); }
+.flip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+.flip-dots { display: inline-flex; gap: 4px; margin-left: auto; }
+.flip-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); display: block; }
+.flip-dots i.on { background: var(--pri); }
+
+/* Crawling/Indexing/Ranking Stepper & Pipeline */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+.step {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 16px;
+  border: 2px solid var(--line);
+}
+.step:hover { border-color: var(--pri); }
+.step.on {
+  background: linear-gradient(135deg, var(--pri), #6e60ff);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(86, 70, 255, 0.28);
+}
+.step-explain {
+  background: var(--bg-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-weight: 500;
+  border-left: 4px solid var(--pri);
+}
+.pipe-wrap {
+  position: relative;
+  padding: 46px 8px 14px;
+}
+.pipe-track {
+  position: absolute;
+  top: 72px;
+  left: 16%;
+  right: 16%;
+  height: 4px;
+  background: var(--line-strong);
+  border-radius: 99px;
+  z-index: 0;
+}
+.pipe-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.pb {
+  text-align: center;
+  padding: 16px 8px;
+  background: var(--bg-elev);
+  border: 2px dashed var(--line-strong);
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pb.on {
+  background: linear-gradient(135deg, var(--pri), var(--sec));
+  color: #fff;
+  border-style: solid;
+  border-color: transparent;
+  transform: scale(1.05);
+  box-shadow: 0 12px 26px rgba(86, 70, 255, 0.3);
+}
+#pkt {
+  position: absolute;
+  top: 4px;
+  left: 14%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  background: var(--bg-elev);
+  border: 2px solid var(--pri);
+  border-radius: 12px;
+  padding: 2px 8px;
+  box-shadow: var(--shadow-sm);
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keyword Comparison Cards */
+.kw-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.kw-box {
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+}
+.kw-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+.kw-bad .kw-badge { background: var(--danger-soft); color: var(--danger); }
+.kw-mid .kw-badge { background: var(--warn-soft); color: var(--warn); }
+.kw-good .kw-badge { background: var(--sec-soft); color: var(--sec); }
+
+/* Laboratorium Rumus (IDE Style) */
+.sim {
+  background: linear-gradient(160deg, var(--code-bg), var(--code-card));
+  color: #e2e8f0;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 1px solid rgba(165, 243, 252, 0.18);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.sim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.sim-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+.op-counter {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.25s;
+}
+.op-counter.goal {
+  background: rgba(0, 184, 169, 0.22);
+  color: #5eead4;
+  border-color: #2dd4bf;
+}
+.sim label { display: block; font-size: 13px; font-weight: 600; color: #94a3b8; margin-bottom: 6px; }
+.sim input[type=text] {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.32);
+  color: #fff;
+  font: 600 15px var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.sim input[type=text]:focus { border-color: var(--sec); }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.chips button {
+  border: 1px solid rgba(165, 243, 252, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--code-ink);
+  border-radius: 99px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font: 700 13px var(--font-mono);
+  transition: all 0.18s;
+}
+.chips button:hover { background: rgba(165, 243, 252, 0.14); transform: translateY(-1px); }
+.chips button.on {
+  background: var(--code-ink);
+  color: #090b1a;
+  border-color: var(--code-ink);
+  box-shadow: 0 0 18px rgba(165, 243, 252, 0.35);
+}
+.q-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.q {
+  font-size: 16.5px;
+  word-break: break-word;
+  color: #a5f3fc;
+  flex: 1;
+}
+.q .tok-op { color: #fcd34d; font-weight: 700; }
+.q .tok-quote { color: #86efac; }
+.q .tok-minus { color: #fda4af; }
+.explain {
+  font-size: 13.5px;
+  margin: 12px 0 18px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+.sim-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Venn Diagrams */
+.venn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.venn-card {
+  text-align: center;
+  padding: 18px;
+  margin: 0;
+}
+.venn-card:hover { border-color: var(--pri); transform: translateY(-2px); }
+.venn-card svg { display: block; margin: 0 auto 10px; }
+
+/* Details / Accordions */
+details {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 10px 0;
+  transition: border-color 0.2s;
+}
+details[open] { border-color: var(--pri); box-shadow: var(--shadow-sm); }
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+";
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--pri);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+details[open] summary::after { content: "−"; background: var(--pri); color: #fff; }
+details p { margin: 12px 0 2px; color: var(--ink-soft); }
+
+/* AI vs Search Scenario Picker */
+.pick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pick-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: var(--bg-elev);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 16px;
+  margin: 8px 0;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.opt:hover:not(:disabled) { border-color: var(--pri); background: var(--pri-soft); }
+.opt.good {
+  border-color: var(--sec);
+  background: var(--sec-soft);
+  color: var(--ink);
+}
+.opt.bad {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--ink);
+}
+.opt-inline { display: inline-flex; width: auto; padding: 8px 16px; margin: 0; font-size: 14px; }
+
+/* Validity Checklist & Meter */
+.chk {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 13px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  margin: 8px 0;
+  background: var(--bg-elev);
+  transition: all 0.18s;
+}
+.chk:hover { border-color: var(--sec); }
+.chk.checked { border-color: var(--sec); background: var(--sec-soft); }
+.chk input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--sec);
+  flex-shrink: 0;
+}
+.meter {
+  height: 12px;
+  background: var(--bg-soft);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--pri), var(--sec));
+  border-radius: 99px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+}
+
+/* Viral Forwarded Message */
+.viral-msg {
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px 18px 18px 4px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  margin: 14px 0;
+}
+.viral-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--warn);
+  margin-bottom: 6px;
+}
+
+/* Video Cards */
+.vid {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  padding: 18px;
+}
+.vid:hover { border-color: var(--pri); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.vid-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff3d54, #ff7043);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(255, 61, 84, 0.28);
+}
+.vid-meta small {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pri);
+  background: var(--pri-soft);
+  padding: 2px 9px;
+  border-radius: 99px;
+  margin-bottom: 4px;
+}
+.vid-meta b { display: block; font-size: 15.5px; }
+.vid-meta span { font-size: 13.5px; color: var(--ink-soft); }
+
+/* Quiz Box */
+.quiz-box {
+  padding: 24px;
+}
+.quiz-steps {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.quiz-dot {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-soft);
+  transition: background 0.3s;
+}
+.quiz-dot.done { background: var(--sec); }
+.quiz-dot.curr { background: var(--pri); }
+
+/* Audio Summary Player */
+.audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.eq.playing { opacity: 1; }
+.eq i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  background: var(--sec);
+  border-radius: 99px;
+  animation: eq 0.7s ease-in-out infinite alternate;
+}
+.eq i:nth-child(2) { animation-delay: 0.2s; }
+.eq i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes eq { to { height: 18px; } }
+
+/* Inputs & LKPD */
+.inp {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.inp:focus { border-color: var(--pri); box-shadow: 0 0 0 3px var(--pri-soft); }
+.role-card {
+  background: var(--bg-soft);
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.fb { margin-top: 10px; font-weight: 700; font-size: 14px; }
+
+/* Rubric Pills */
+.rub-3 { color: var(--sec); font-weight: 700; }
+.rub-2 { color: var(--warn); font-weight: 700; }
+.rub-1 { color: var(--danger); font-weight: 700; }
+
+/* Floating Controls & Toast */
+.fab-top {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: all 0.25s;
+  z-index: 50;
+}
+.fab-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.fab-top:hover { border-color: var(--pri); color: var(--pri); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 120;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Reveal Animation */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+footer {
+  text-align: center;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding: 36px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+  font-size: 14px;
+  background: var(--bg-elev);
+}
+footer strong { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .brand span { display: none; }
+  .xp-pill span.rank-txt { display: none; }
+  .sim { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <div class="brand-badge">🕵️</div>
+      <span>Detektif Digital</span>
+    </a>
+    <nav class="nav-scroll" aria-label="Navigasi Modul">
+      <a href="#identitas">Identitas</a>
+      <a href="#tujuan">Tujuan</a>
+      <a href="#dasar">Dasar</a>
+      <a href="#operator">Operator</a>
+      <a href="#ai">Search vs AI</a>
+      <a href="#valid">Validitas</a>
+      <a href="#etika">Etika</a>
+      <a href="#video">Video</a>
+      <a href="#game">🎮 Game</a>
+      <a href="#kuis">Evaluasi</a>
+      <a href="#lkpd">LKPD</a>
+      <a href="#asesmen">Rubrik & Refleksi</a>
+      <a href="#sertifikat">Sertifikat</a>
+      <a href="#glosarium">Glosarium</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="xp-pill" id="xpBtn" title="Lihat Checklist Misi Detektif">
+        <span class="xp-dot"></span>
+        <span id="xp-val">0%</span>
+        <span class="rank-txt" id="xp-rank">· Pemula</span>
+      </button>
+      <button class="theme-btn" id="sfxBtn" aria-label="Suara efek game" title="Suara Efek: Nyala">🔊</button>
+      <button class="theme-btn" id="themeBtn" aria-label="Ganti tema terang atau gelap" title="Ganti Tema">🌙</button>
+    </div>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-chips">
+        <span class="chip">💻 Informatika</span>
+        <span class="chip">🎓 Kelas X · Fase E</span>
+        <span class="chip">⏱️ 2 JP (2 × 45 mnt)</span>
+      </div>
+      <h1>Detektif Digital:<br><span>Kode Rahasia</span> Mesin Pencari</h1>
+      <p class="hero-lead">Jangan sekadar mencari, jadilah detektif informasi. Pelajari “kode curang” agar menemukan bahan tugas lebih cepat, akurat, dan bebas hoaks.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#tujuan">Mulai Misi →</a>
+        <a class="btn btn-ghost" href="#game">🎮 Main Game Detektif</a>
+        <a class="btn btn-ghost" href="#lab-rumus">🔬 Lab Rumus</a>
+      </div>
+      <div class="hero-author">✍️ Disusun oleh <b>Naila Nafisah</b> · SMA Negeri 3 Takalar</div>
+    </div>
+
+    <div class="hero-mock" aria-hidden="true">
+      <div class="mock-dots">
+        <span></span><span></span><span></span>
+        <small>search-lab.exe</small>
+      </div>
+      <div class="mock-search">
+        <span>🔍</span>
+        <span id="hero-type"></span><span class="cursor"></span>
+      </div>
+      <div class="mock-tags">
+        <span class="mock-tag">"frasa persis"</span>
+        <span class="mock-tag">site:go.id</span>
+        <span class="mock-tag">filetype:pdf</span>
+        <span class="mock-tag">-iklan</span>
+      </div>
+      <div class="mock-result">
+        <b>📄 Dokumen Resmi Ditemukan (0.31 dtk)</b>
+        <span>Sumber valid dari domain pemerintah (.go.id) tanpa hasil yang melenceng.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Mission Status Strip -->
+  <div class="mission-bar reveal">
+    <div class="mission-rank">
+      <div class="rank-icon" id="rank-ico">🔎</div>
+      <div>
+        <small>STATUS AGEN INFORMASI</small>
+        <strong id="rank-name">Detektif Pemula</strong>
+      </div>
+    </div>
+    <div class="mission-meter">
+      <div class="mission-meter-top">
+        <span>Progres Eksplorasi & Latihan</span>
+        <span id="mission-pct">0 / 6 Tantangan</span>
+      </div>
+      <div class="meter"><i id="mission-fill"></i></div>
+    </div>
+  </div>
+
+  <section id="identitas" class="reveal">
+    <div class="sec-head">
+      <span class="tag">INFO</span>
+      <h2>Identitas dan Petunjuk Penggunaan</h2>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Komponen</th><th>Deskripsi</th></tr>
+        <tr><td><b>Penyusun</b></td><td>Naila Nafisah (NIM 240209500009)</td></tr>
+        <tr><td><b>Sekolah</b></td><td>SMA Negeri 3 Takalar</td></tr>
+        <tr><td><b>Mata Pelajaran</b></td><td>Informatika · Kelas X / Fase E · Tahun Ajaran 2026/2027</td></tr>
+        <tr><td><b>Materi</b></td><td>Literasi Digital: Strategi Pencarian Informasi dengan Mesin Pencari</td></tr>
+        <tr><td><b>Alokasi Waktu</b></td><td>2 JP (2 × 45 menit)</td></tr>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="border-top: 4px solid var(--pri);">
+        <b>🎯 Capaian Pembelajaran</b>
+        <p style="margin:8px 0 0;color:var(--ink-soft)">Di akhir fase E, murid mampu memahami dan menerapkan strategi pencarian informasi yang efektif menggunakan mesin pencari dengan pemanfaatan variabel yang lebih kompleks.</p>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--sec);">
+        <b>🧭 Cara Menggunakan Modul</b>
+        <ol style="margin:8px 0 0;padding-left:18px;color:var(--ink-soft)">
+          <li>Baca materi dari atas ke bawah, atau lompat lewat menu.</li>
+          <li>Ketuk kartu dan putar animasi untuk memahami konsep.</li>
+          <li>Coba rumus di <b>Laboratorium Rumus</b>.</li>
+          <li>Tonton video, kerjakan kuis, dan lengkapi LKPD.</li>
+          <li>Ketuk <b>🔊 Dengarkan</b> pada Rangkuman jika ingin mendengar ringkasannya.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="tujuan" class="reveal">
+    <div class="sec-head">
+      <span class="tag">MISI</span>
+      <h2>Tujuan Pembelajaran</h2>
+    </div>
+    <p class="sub">Setelah mempelajari modul ini, kamu mampu:</p>
+    <div class="grid">
+      <div class="card goal-card"><div class="goal-num">1</div><b>Menjelaskan</b><br><span style="color:var(--ink-soft)">fungsi operator pencarian dan operator logika.</span></div>
+      <div class="card goal-card"><div class="goal-num">2</div><b>Mempraktikkan</b><br><span style="color:var(--ink-soft)">kombinasi minimal dua variabel pencarian.</span></div>
+      <div class="card goal-card"><div class="goal-num">3</div><b>Membandingkan</b><br><span style="color:var(--ink-soft)">hasil Google, Bing, dan AI, lalu menyeleksi sumber valid.</span></div>
+      <div class="card goal-card"><div class="goal-num">4</div><b>Merancang</b><br><span style="color:var(--ink-soft)">rumus dengan minimal tiga operator untuk topik favoritmu.</span></div>
+      <div class="card goal-card"><div class="goal-num">5</div><b>Berkolaborasi</b><br><span style="color:var(--ink-soft)">aktif dan menghargai pendapat teman.</span></div>
+    </div>
+    <div class="tip ok">
+      <span class="tip-ico">💡</span>
+      <div><b>Tahukah kamu?</b> Banyak orang mengira “internet itu Google”. Padahal Google hanyalah salah satu mesin pencari. Masih ada Bing, Yahoo, dan lainnya.</div>
+    </div>
+  </section>
+
+  <section id="dasar" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN A</span>
+      <h2>Pencarian Informasi di Internet</h2>
+    </div>
+    <p class="sub">Literasi digital dalam pencarian berarti mampu <b>menemukan</b>, <b>memilah</b>, dan <b>menilai</b> informasi secara tepat dan bertanggung jawab.</p>
+
+    <h3>Peramban vs Mesin Pencari <small style="color:var(--ink-soft);font-weight:500">(ketuk kartu untuk membalik)</small></h3>
+    <div class="grid-2">
+      <button class="card flip-card" data-a="<b>🚗 Peramban Web (Browser)</b><br><span style='color:var(--ink-soft)'>Aplikasi untuk membuka halaman web. Contoh: Chrome, Edge, Firefox.</span>" data-b="<b>💡 Analogi Peran:</b><br><span style='color:var(--ink-soft)'>Seperti <b>“kendaraan”</b> yang kamu kendarai untuk menjelajahi jalanan internet.</span>">
+        <div class="flip-body"><b>🚗 Peramban Web</b><br><span style="color:var(--ink-soft)">Ketuk untuk membuka definisi & analogi</span></div>
+        <div class="flip-badge"><span>👆 Ketuk kartu</span><span class="flip-dots"><i class="on"></i><i></i><i></i></span></div>
+      </button>
+      <button class="card flip-card" data-a="<b>🧭 Mesin Pencari (Search Engine)</b><br><span style='color:var(--ink-soft)'>Layanan untuk mencari halaman web berdasarkan kata kunci. Contoh: Google, Bing, Yahoo.</span>" data-b="<b>💡 Analogi Peran:</b><br><span style='color:var(--ink-soft)'>Seperti <b>“peta/pemandu”</b> yang menunjukkan tujuan mana yang harus dibuka.</span>">
+        <div class="flip-body"><b>🧭 Mesin Pencari</b><br><span style="color:var(--ink-soft)">Ketuk untuk membuka definisi & analogi</span></div>
+        <div class="flip-badge"><span>👆 Ketuk kartu</span><span class="flip-dots"><i class="on"></i><i></i><i></i></span></div>
+      </button>
+    </div>
+
+    <h3>Cara Kerja Mesin Pencari</h3>
+    <div class="steps" id="how">
+      <button class="card step" data-t="Program otomatis menelusuri dan mengumpulkan halaman web di internet."><b>1 · Crawling</b><br><small>Penjelajahan</small></button>
+      <button class="card step" data-t="Isi halaman disimpan dan diatur dalam basis data raksasa yang disebut indeks."><b>2 · Indexing</b><br><small>Pengindeksan</small></button>
+      <button class="card step" data-t="Saat kamu mengetik kata kunci, halaman paling relevan dipilih dari indeks lalu diurutkan."><b>3 · Ranking</b><br><small>Pemeringkatan</small></button>
+    </div>
+    <div class="step-explain" id="howt">Ketuk salah satu tahap di atas untuk melihat penjelasannya.</div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <b>🎬 Animasi Perjalanan Sebuah Halaman Web</b>
+        <button class="btn btn-pri btn-sm" id="play">▶ Putar Animasi</button>
+      </div>
+      <div class="pipe-wrap">
+        <div class="pipe-track"></div>
+        <span id="pkt">📄</span>
+        <div class="pipe-nodes">
+          <div class="pb" data-t="Crawling: robot mesin pencari menelusuri halaman web.">🕷️ Crawling</div>
+          <div class="pb" data-t="Indexing: isi halaman disimpan ke indeks raksasa.">🗂️ Indexing</div>
+          <div class="pb" data-t="Ranking: halaman paling relevan diurutkan untuk kata kunci kita.">🏅 Ranking</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Kata Kunci yang Baik</h3>
+    <div class="kw-compare">
+      <div class="kw-box kw-bad">
+        <span class="kw-badge">❌ Kalimat Panjang</span>
+        <p style="margin:6px 0;font-weight:600">“Siapa ya kepala sekolah SMA 3 Takalar tahun 2010?”</p>
+        <small style="color:var(--ink-soft)">Banyak kata tidak penting.</small>
+      </div>
+      <div class="kw-box kw-mid">
+        <span class="kw-badge">⚡ Kata Kunci Ringkas</span>
+        <p style="margin:6px 0"><code>kepala sekolah SMA 3 Takalar 2010</code></p>
+        <small style="color:var(--ink-soft)">Fokus pada inti informasi.</small>
+      </div>
+      <div class="kw-box kw-good">
+        <span class="kw-badge">🎯 Kata Kunci + Operator</span>
+        <p style="margin:6px 0"><code>"SMA Negeri 3 Takalar" kepala sekolah 2010</code></p>
+        <small style="color:var(--ink-soft)">Jauh lebih presisi dan akurat.</small>
+      </div>
+    </div>
+    <div class="tip">
+      <span class="tip-ico">⚡</span>
+      <div><b>Tips cepat:</b> pilih kata benda penting, buang kata sambung seperti “yang”, “ya”, “dong”, atau “tolong”.</div>
+    </div>
+  </section>
+
+  <section id="operator" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN B</span>
+      <h2>Operator Pencarian: Lembar Kode Rahasia</h2>
+    </div>
+    <p class="sub">Ketuk contoh kode untuk menyalin cepat ke papan klip.</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Operator</th><th>Fungsi</th><th>Contoh (ketuk untuk salin)</th></tr>
+        <tr><td><code>" "</code></td><td>Mencari frasa persis</td><td><code class="copy-code" title="Salin">"SMA Negeri 3 Takalar"</code></td></tr>
+        <tr><td><code>-</code></td><td>Mengecualikan kata tertentu</td><td><code class="copy-code" title="Salin">Kurikulum Merdeka -SD</code></td></tr>
+        <tr><td><code>site:</code></td><td>Membatasi situs/domain tertentu</td><td><code class="copy-code" title="Salin">sejarah Takalar site:go.id</code></td></tr>
+        <tr><td><code>filetype:</code></td><td>Mencari format dokumen tertentu</td><td><code class="copy-code" title="Salin">soal matematika filetype:pdf</code></td></tr>
+        <tr><td><code>OR</code></td><td>Salah satu kata (wajib huruf kapital)</td><td><code class="copy-code" title="Salin">laptop OR notebook</code></td></tr>
+        <tr><td><code>AND</code></td><td>Kedua kata wajib ada (di Google, spasi = AND)</td><td><code class="copy-code" title="Salin">pantai Takalar wisata</code></td></tr>
+      </table>
+    </div>
+    <div class="tip">
+      <span class="tip-ico">📌</span>
+      <div><b>Ingat!</b> Tidak ada spasi setelah titik dua: tulis <code>filetype:pdf</code>. Operator <code>OR</code> wajib huruf kapital. Dukungan operator bisa berbeda antarmesin pencari.</div>
+    </div>
+
+    <h3 id="lab-rumus">🔬 Laboratorium Rumus</h3>
+    <div class="sim">
+      <div class="sim-head">
+        <div class="sim-title">⚡ Rakit Rumus Pencarianmu</div>
+        <div class="op-counter" id="op-count">0 Operator Aktif</div>
+      </div>
+      <label for="kw">Kata kunci inti:</label>
+      <input type="text" id="kw" value="sejarah Takalar" placeholder="Ketik topik yang ingin dicari...">
+      <div class="chips" id="ops">
+        <button type="button" data-o="quote">" " frasa</button>
+        <button type="button" data-o="minus">-kecuali</button>
+        <button type="button" data-o="site">site:</button>
+        <button type="button" data-o="file">filetype:</button>
+        <button type="button" data-o="or">OR "berita"</button>
+        <button type="button" data-o="intitle">intitle: (Pro)</button>
+        <button type="button" data-o="after">after:2024 (Pro)</button>
+      </div>
+      <div class="sim-selects">
+        <div>
+          <label for="lab-site">Target domain (site:)</label>
+          <select id="lab-site">
+            <option value="go.id">go.id (Pemerintah)</option>
+            <option value="ac.id">ac.id (Kampus RI)</option>
+            <option value="sch.id">sch.id (Sekolah)</option>
+            <option value="edu">edu (Pendidikan Global)</option>
+          </select>
+        </div>
+        <div>
+          <label for="lab-file">Format berkas (filetype:)</label>
+          <select id="lab-file">
+            <option value="pdf">pdf (Dokumen PDF)</option>
+            <option value="pptx">pptx (Slide Presentasi)</option>
+            <option value="docx">docx (Dokumen Word)</option>
+          </select>
+        </div>
+        <div>
+          <label for="lab-minus">Kata dikecualikan (-)</label>
+          <input type="text" id="lab-minus" value="SD" placeholder="misal: SD">
+        </div>
+      </div>
+      <div class="q-box">
+        <div class="q" id="out"></div>
+        <button type="button" class="btn btn-soft btn-sm" id="copy-lab" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2)">📋 Salin</button>
+      </div>
+      <div class="explain" id="exp"></div>
+      <div class="sim-actions">
+        <a class="btn" id="go" target="_blank" rel="noopener">Coba di Google ↗</a>
+        <a class="btn btn-ghost" id="go-bing" target="_blank" rel="noopener">Coba di Bing ↗</a>
+      </div>
+    </div>
+
+    <h3>Logika di Balik Operator</h3>
+    <div class="venn-grid">
+      <div class="card venn-card">
+        <svg viewBox="0 0 130 76" width="130">
+          <circle cx="48" cy="38" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/>
+          <circle cx="82" cy="38" r="28" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/>
+          <path d="M65 16a28 28 0 0 1 0 44a28 28 0 0 1 0-44z" fill="var(--pri)"/>
+        </svg>
+        <b>AND = Irisan (A ∩ B)</b><br>
+        <small style="color:var(--ink-soft)">Harus memenuhi keduanya</small>
+      </div>
+      <div class="card venn-card">
+        <svg viewBox="0 0 130 76" width="130">
+          <circle cx="48" cy="38" r="28" fill="var(--sec)" fill-opacity=".85" stroke="currentColor" stroke-width="2"/>
+          <circle cx="82" cy="38" r="28" fill="var(--sec)" fill-opacity=".85" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <b>OR = Gabungan (A ∪ B)</b><br>
+        <small style="color:var(--ink-soft)">Salah satu atau keduanya</small>
+      </div>
+      <div class="card venn-card">
+        <svg viewBox="0 0 130 76" width="130">
+          <circle cx="48" cy="38" r="28" fill="var(--acc)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="82" cy="38" r="28" fill="var(--bg-elev)" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <b>Minus = Selisih (A − B)</b><br>
+        <small style="color:var(--ink-soft)">Memuat A, tanpa B</small>
+      </div>
+    </div>
+
+    <h3>Langkah Menyusun Rumus</h3>
+    <div class="grid">
+      <div class="card"><b>1 · Tentukan tujuan</b><br><span style="color:var(--ink-soft)">Apa yang dicari dan untuk keperluan apa?</span></div>
+      <div class="card"><b>2 · Pilih kata kunci inti</b><br><span style="color:var(--ink-soft)">Buat singkat, padat, dan spesifik.</span></div>
+      <div class="card"><b>3 · Tambah operator</b><br><span style="color:var(--ink-soft)">Gunakan kutip, minus, <code>site:</code>, <code>filetype:</code>.</span></div>
+      <div class="card"><b>4 · Periksa hasil</b><br><span style="color:var(--ink-soft)">Evaluasi dan perbaiki bila belum pas.</span></div>
+    </div>
+
+    <h3>Contoh Soal</h3>
+    <details>
+      <summary>Soal 1: Butuh modul Informatika kelas X berformat PDF</summary>
+      <p>Kata kunci inti: modul informatika kelas X. Operator <code>filetype:pdf</code> membatasi jenis berkas.<br>Rumus: <code class="copy-code">modul informatika kelas X filetype:pdf</code></p>
+    </details>
+    <details>
+      <summary>Soal 2: Info Universitas Negeri Makassar, hanya dari situs perguruan tinggi</summary>
+      <p>Nama lembaga dicari sebagai satu frasa (kutip), lalu dibatasi <code>site:ac.id</code>.<br>Rumus: <code class="copy-code">"Universitas Negeri Makassar" site:ac.id</code></p>
+    </details>
+    <details>
+      <summary>Soal 3: Info beasiswa atau bantuan pendidikan dari situs pemerintah</summary>
+      <p>Dua istilah sama-sama boleh muncul, maka pakai OR, dibatasi <code>site:go.id</code>.<br>Rumus: <code class="copy-code">beasiswa OR "bantuan pendidikan" site:go.id</code></p>
+    </details>
+
+    <h3>⚡ Kode Level Pro (Operator Lanjutan)</h3>
+    <p class="sub">Ingin hasil pencarian setajam analis profesional? Tambahkan operator lanjutan berikut.</p>
+    <div class="grid-2">
+      <div class="card">
+        <b>🏷️ <code>intitle:</code> (Wajib di Judul)</b><br>
+        <span style="color:var(--ink-soft)">Hanya menampilkan halaman yang memuat kata kunci tepat di <b>judul artikel</b>.</span><br>
+        <code class="copy-code" style="display:inline-block;margin-top:8px">intitle:"Kurikulum Merdeka" site:go.id</code>
+      </div>
+      <div class="card">
+        <b>🌐 <code>inurl:</code> (Wajib di Alamat URL)</b><br>
+        <span style="color:var(--ink-soft)">Mencari halaman yang alamat tautannya memuat kata tertentu.</span><br>
+        <code class="copy-code" style="display:inline-block;margin-top:8px">inurl:beasiswa site:ac.id</code>
+      </div>
+      <div class="card">
+        <b>📅 <code>after:</code> / <code>before:</code> (Filter Tahun)</b><br>
+        <span style="color:var(--ink-soft)">Menyaring informasi agar hanya muncul artikel terbaru atau periode tertentu.</span><br>
+        <code class="copy-code" style="display:inline-block;margin-top:8px">SNBP Takalar after:2024</code>
+      </div>
+      <div class="card">
+        <b>✳️ <code>*</code> (Wildcard / Kata Misterius)</b><br>
+        <span style="color:var(--ink-soft)">Mengisi bagian kata yang lupa di dalam frasa tanda kutip.</span><br>
+        <code class="copy-code" style="display:inline-block;margin-top:8px">"Bhinneka * Ika"</code>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN C</span>
+      <h2>Mesin Pencari vs Kecerdasan Buatan (AI)</h2>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Aspek</th><th>🔍 Mesin Pencari</th><th>🤖 AI (Chatbot)</th></tr>
+        <tr><td><b>Bentuk jawaban</b></td><td>Daftar tautan situs web</td><td>Rangkuman teks langsung</td></tr>
+        <tr><td><b>Sumber</b></td><td>Terlihat jelas (URL asli)</td><td>Tidak selalu dicantumkan</td></tr>
+        <tr><td><b>Kecepatan</b></td><td>Perlu membuka beberapa halaman</td><td>Cepat, langsung diringkas</td></tr>
+        <tr><td><b>Risiko</b></td><td>Hoaks, iklan, situs tidak jelas</td><td>Halusinasi informasi</td></tr>
+      </table>
+    </div>
+    <div class="tip">
+      <span class="tip-ico">🚨</span>
+      <div><b>Halusinasi AI</b> adalah jawaban yang terdengar sangat meyakinkan tetapi keliru atau dikarang. Hasil AI wajib diverifikasi!</div>
+    </div>
+
+    <h3>Mana yang lebih tepat? <small style="color:var(--ink-soft);font-weight:500">(pilih dulu, baru lihat jawabannya)</small></h3>
+    <div class="grid-2" id="pick"></div>
+
+    <div class="tip ok">
+      <span class="tip-ico">✅</span>
+      <div><b>Kesimpulan:</b> untuk tugas yang memerlukan daftar pustaka, rujukan utama sebaiknya berasal dari sumber asli yang dapat ditelusuri. AI membantu, tetapi hasilnya wajib diverifikasi.</div>
+    </div>
+  </section>
+
+  <section id="valid" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN D</span>
+      <h2>Menilai Validitas Sumber</h2>
+    </div>
+    <p class="sub">Centang setiap pertanyaan yang sudah terpenuhi oleh sebuah sumber. Semakin penuh meter kredibilitas, semakin layak dipercaya.</p>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <b>🛡️ Meter Kredibilitas Sumber</b>
+        <span id="mtt" style="font-weight:700;font-size:14px"></span>
+      </div>
+      <div class="meter"><i id="mt"></i></div>
+    </div>
+    <div id="chks"></div>
+
+    <div class="tip">
+      <span class="tip-ico">🔎</span>
+      <div><b>Ingat!</b> Domain resmi membantu, tetapi bukan jaminan mutlak. Tetap periksa isi, penulis, dan tanggal.</div>
+    </div>
+
+    <h3>🕵️ Studi Kasus: Pesan Viral</h3>
+    <div class="viral-msg">
+      <div class="viral-tag">↪️ Diteruskan berkali-kali</div>
+      <div style="font-style:italic;font-size:16px">“Sekolah di seluruh Indonesia akan diliburkan selama satu minggu karena cuaca ekstrem.”</div>
+    </div>
+    <div class="grid">
+      <div class="card"><b>1 · Cari klarifikasi resmi</b><br><span style="color:var(--ink-soft)">Gunakan <code>site:go.id</code>.</span></div>
+      <div class="card"><b>2 · Periksa tanggal</b><br><span style="color:var(--ink-soft)">Apakah infonya terbaru?</span></div>
+      <div class="card"><b>3 · Bandingkan sumber</b><br><span style="color:var(--ink-soft)">Minimal 2 sumber terpercaya.</span></div>
+      <div class="card"><b>4 · Simpulkan</b><br><span style="color:var(--ink-soft)">Jangan sebarkan sebelum yakin.</span></div>
+    </div>
+
+    <h3>🔬 X-Ray Anatomi URL & Detektor Link Phishing</h3>
+    <p class="sub">Penipu sering menyamarkan alamat web agar terlihat mirip situs resmi. Pilih contoh atau ketik URL untuk membedah bagian aslinya!</p>
+    <div class="card">
+      <div class="xray-pills" id="xray-presets">
+        <button type="button" class="xray-btn on" data-url="https://kurikulum.kemdikbud.go.id/dokumen/panduan.pdf">✅ Resmi Kemdikbud</button>
+        <button type="button" class="xray-btn" data-url="https://kemdikbud.go.id.bantuan-kuota99.xyz/klaim">🚨 Jebakan Subdomain!</button>
+        <button type="button" class="xray-btn" data-url="http://info-beasiswa-gratis.blogspot.com/daftar">⚠️ Blog Gratis (HTTP)</button>
+        <button type="button" class="xray-btn" data-url="https://pmb.unm.ac.id/pengumuman">🎓 Kampus Resmi (.ac.id)</button>
+      </div>
+      <input class="inp" id="xray-inp" type="text" value="https://kurikulum.kemdikbud.go.id/dokumen/panduan.pdf" placeholder="Tempel atau ketik URL untuk dibedah..." style="font-family:var(--font-mono);font-size:13.5px">
+      <div class="xray-parts" id="xray-parts"></div>
+      <div id="xray-verdict" style="font-size:14.5px;font-weight:700"></div>
+    </div>
+  </section>
+
+  <section id="etika" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN E</span>
+      <h2>Etika dan Keamanan Digital</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">✍️ <b>Sebutkan sumber</b><br><span style="color:var(--ink-soft)">Selalu cantumkan rujukan saat mengutip; jangan menyalin mentah-mentah (plagiat).</span></div>
+      <div class="card">©️ <b>Hormati hak cipta</b><br><span style="color:var(--ink-soft)">Hargai kepemilikan dokumen, gambar, audio, maupun video.</span></div>
+      <div class="card">⚠️ <b>Waspada berkas asing</b><br><span style="color:var(--ink-soft)">Hati-hati mengunduh file dari situs yang tidak jelas keamanannya.</span></div>
+      <div class="card">🧠 <b>Saring sebelum sharing</b><br><span style="color:var(--ink-soft)">Gunakan AI dengan jujur, bukan untuk menggantikan proses berpikirmu.</span></div>
+    </div>
+
+    <h3>👣 Jejak Digital (Digital Footprint) & Keamanan Akun</h3>
+    <div class="grid-2">
+      <div class="card" style="border-left:4px solid var(--pri)">
+        <b>📢 Jejak Digital Aktif vs Pasif</b><br>
+        <span style="color:var(--ink-soft)"><b>Aktif:</b> unggahan, komentar, atau foto yang sengaja kamu bagikan.<br><b>Pasif:</b> riwayat pencarian, lokasi, dan <i>cookies</i> yang terekam otomatis. Ingat, internet jarang benar-benar melupakan!</span>
+      </div>
+      <div class="card" style="border-left:4px solid var(--sec)">
+        <b>🔐 Lindungi Privasi & Aktifkan 2FA</b><br>
+        <span style="color:var(--ink-soft)">Jangan bagikan NIK, alamat rumah, atau OTP. Gunakan kata sandi unik dan aktifkan <b>Autentikasi Dua Faktor (2FA)</b> pada akun belajar dan email.</span>
+      </div>
+    </div>
+
+    <h3>📝 Generator Sitasi Daftar Pustaka Instan</h3>
+    <div class="card">
+      <p style="margin:0 0 10px;color:var(--ink-soft)">Agar terhindar dari plagiarisme saat membuat makalah, susun daftar pustaka rapi dari sumber web yang valid:</p>
+      <div class="grid-2">
+        <input class="inp" id="cit-auth" type="text" placeholder="Penulis / Lembaga (misal: Kemendikbudristek)">
+        <input class="inp" id="cit-year" type="text" placeholder="Tahun terbit (misal: 2025)">
+        <input class="inp" id="cit-title" type="text" placeholder="Judul artikel/dokumen">
+        <input class="inp" id="cit-url" type="text" placeholder="URL sumber (https://...)">
+      </div>
+      <div class="cite-out" id="cit-out">Isi kolom di atas untuk menghasilkan format sitasi otomatis.</div>
+      <button type="button" class="btn btn-pri btn-sm" id="cit-copy">📋 Salin Sitasi</button>
+    </div>
+  </section>
+
+  <section id="video" class="reveal">
+    <div class="sec-head">
+      <span class="tag">VIDEO</span>
+      <h2>Video Pembelajaran</h2>
+    </div>
+    <p class="sub">Dua video pilihan dari modul ajar. Ketuk untuk membukanya di YouTube.</p>
+    <div class="grid-2">
+      <a class="card vid" href="https://youtu.be/ZGf_fGuTxNE?si=B4g7jlIaLlAREvXe" target="_blank" rel="noopener">
+        <div class="vid-thumb">▶</div>
+        <div class="vid-meta">
+          <small>Video 1 · Pra-Latihan</small>
+          <b>Cara mencari informasi secara efektif</b>
+          <span>Tonton sebelum mencoba Laboratorium Rumus ↗</span>
+        </div>
+      </a>
+      <a class="card vid" href="https://youtu.be/M0KuYE2tN-M?si=bkS8kZT0SJqfAMOf" target="_blank" rel="noopener">
+        <div class="vid-thumb">▶</div>
+        <div class="vid-meta">
+          <small>Video 2 · Penguatan</small>
+          <b>Penguatan pemahaman operator pencarian</b>
+          <span>Tonton setelah membaca bagian Operator ↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="game" class="reveal">
+    <div class="sec-head">
+      <span class="tag">ARENA GAME</span>
+      <h2>Misi Agen: Pecahkan 5 Kasus Digital!</h2>
+    </div>
+    <p class="sub">Uji kecepatan dan ketelitianmu sebagai Detektif Digital! Rakit rumus kode rahasia, tangkap hoaks, dan lacak halusinasi AI sebelum waktu habis.</p>
+    <div class="game-shell" id="gameShell">
+      <div class="game-hud">
+        <div class="hud-group">
+          <div class="hud-badge">❤️ Nyawa: <span id="g-lives">3</span></div>
+          <div class="hud-badge">⭐ Skor: <span id="g-score">0</span></div>
+          <div class="hud-badge combo" id="g-combo-box" style="display:none">🔥 Combo ×<span id="g-combo">1</span></div>
+        </div>
+        <div class="hud-group">
+          <div class="hud-badge">📁 Kasus <span id="g-lvl">1</span>/5</div>
+          <button type="button" class="btn btn-soft btn-sm" id="g-restart" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2)">🔄 Mulai Ulang</button>
+        </div>
+      </div>
+      <div class="hud-timer"><i id="g-tbar"></i></div>
+      <div id="g-stage"></div>
+    </div>
+  </section>
+
+  <section id="kuis" class="reveal">
+    <div class="sec-head">
+      <span class="tag">EVALUASI FORMATIF</span>
+      <h2>Evaluasi Akhir: 10 Soal Uji Pemahaman</h2>
+    </div>
+    <p class="sub">Jawab 10 soal pilihan ganda (konsep dasar, operator pro, anatomi URL, AI, hingga etika digital) lengkap dengan pembahasan langsung.</p>
+    <div class="card quiz-box">
+      <div class="quiz-steps" id="qsteps"></div>
+      <div id="quiz"></div>
+    </div>
+  </section>
+
+  <section id="rangkum" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN G</span>
+      <h2>Rangkuman</h2>
+    </div>
+    <div class="audio-bar">
+      <button class="btn btn-pri btn-sm" id="say">🔊 Dengarkan</button>
+      <button class="btn btn-soft btn-sm" id="stop">⏹ Berhenti</button>
+      <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="card" id="rtxt" style="border-left:5px solid var(--pri)">
+      ✓ Peramban berbeda dengan mesin pencari; mesin pencari bekerja lewat <b>crawling, indexing, ranking</b>.<br>
+      ✓ Kata kunci baik itu singkat dan spesifik; <b>operator</b> membuat hasil lebih presisi.<br>
+      ✓ Operator bisa dikombinasikan dan sejalan dengan <b>logika himpunan</b>.<br>
+      ✓ Mesin pencari memberi sumber yang dapat ditelusuri; <b>AI dapat berhalusinasi</b>.<br>
+      ✓ Nilai sumber lewat <b>domain, penulis, tanggal, bukti, dan perbandingan</b>.
+    </div>
+    <div class="tip info">
+      <span class="tip-ico">🚀</span>
+      <div><b>Tantangan Inovasi:</b> pilih satu topik hobi, game, atau pelajaran favoritmu, rancang pencarian dengan minimal 3 operator gabungan, lalu kirim <i>screenshot</i> hasilnya ke Padlet kelas.</div>
+    </div>
+  </section>
+
+  <section id="lkpd" class="reveal">
+    <div class="sec-head">
+      <span class="tag">LKPD KOMPLEKS</span>
+      <h2>The Search Engine Battle & Investigasi</h2>
+    </div>
+    <p class="sub">Kerjakan secara berkelompok melalui 4 tahap penyelidikan. Semua isian tersimpan otomatis di browser dan siap disalin atau dicetak menjadi PDF.</p>
+
+    <!-- Tahap 1: Briefing Tim -->
+    <div class="card lkpd-stage">
+      <span class="stage-pill">Tahap 1 · Briefing & Pembagian Peran</span>
+      <div class="grid-2">
+        <div>
+          <label for="teamName" style="font-weight:700">🏷️ Nama Kelompok</label>
+          <input class="inp" id="teamName" type="text" placeholder="Contoh: Tim Detektif Takalar">
+        </div>
+        <div>
+          <label for="teamClass" style="font-weight:700">🏫 Kelas / Tanggal</label>
+          <input class="inp" id="teamClass" type="text" placeholder="Contoh: X.1 / SMA Negeri 3 Takalar">
+        </div>
+      </div>
+      <div class="role-grid">
+        <div class="role-card">
+          <b>👑 The Commander</b><br><small style="color:var(--ink-soft)">Ketua tim & pengatur strategi</small>
+          <input class="inp role-inp" id="role0" type="text" placeholder="Nama anggota...">
+        </div>
+        <div class="role-card">
+          <b>⌨️ The Prompt Engineer</b><br><small style="color:var(--ink-soft)">Merancang rumus operator</small>
+          <input class="inp role-inp" id="role1" type="text" placeholder="Nama anggota...">
+        </div>
+        <div class="role-card">
+          <b>🔍 The Fact Checker</b><br><small style="color:var(--ink-soft)">Memeriksa validitas sumber</small>
+          <input class="inp role-inp" id="role2" type="text" placeholder="Nama anggota...">
+        </div>
+        <div class="role-card">
+          <b>📝 The Storyteller</b><br><small style="color:var(--ink-soft)">Mencatat bukti & kesimpulan</small>
+          <input class="inp role-inp" id="role3" type="text" placeholder="Nama anggota...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tahap 2: 5 Misi Bertingkat -->
+    <div class="card lkpd-stage" style="border-top-color:var(--sec)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <span class="stage-pill" style="background:var(--sec-soft);color:var(--sec)">Tahap 2 · 5 Misi Pencarian Bertingkat</span>
+        <span id="lkpd-misi-status" style="font-weight:800;font-size:13.5px;color:var(--sec)">0 / 5 Misi Terverifikasi</span>
+      </div>
+      <div id="ms"></div>
+    </div>
+
+    <!-- Tahap 3: Search Engine Battle Matrix -->
+    <div class="card lkpd-stage" style="border-top-color:var(--acc)">
+      <span class="stage-pill" style="background:var(--acc-soft);color:var(--acc)">Tahap 3 · Arena Search Engine Battle</span>
+      <p style="margin:4px 0 12px;color:var(--ink-soft)">Pilih satu topik investigasi, lalu uji rumus yang sama di <b>Google</b>, <b>Bing</b>, <b>Yahoo</b>, dan bandingkan dengan <b>AI Chatbot</b>. Catat temuan kelompokmu pada tabel di bawah!</p>
+      <label for="battleTopic" style="font-weight:700">📌 Topik yang Diuji:</label>
+      <input class="inp" id="battleTopic" type="text" placeholder="Contoh: Kebijakan PPDB Sulawesi Selatan 2026 atau Sejarah Takalar">
+      <div class="tablewrap" style="margin-top:12px">
+        <table class="battle-table">
+          <tr>
+            <th>Platform</th>
+            <th>Rumus / Prompt Dipakai</th>
+            <th>Sumber/URL Jelas?</th>
+            <th>Domain & Validitas</th>
+            <th>Catatan (Halusinasi / Iklan)</th>
+          </tr>
+          <tr>
+            <td><b>🔍 Google</b></td>
+            <td><input class="inp b-cell" id="b_g_q" type="text" placeholder="Rumus..."></td>
+            <td><select class="inp b-cell" id="b_g_u"><option value="">Pilih...</option><option>Ya, URL jelas</option><option>Sebagian</option><option>Tidak jelas</option></select></td>
+            <td><input class="inp b-cell" id="b_g_d" type="text" placeholder=".go.id / .ac.id..."></td>
+            <td><input class="inp b-cell" id="b_g_n" type="text" placeholder="Catatan hasil..."></td>
+          </tr>
+          <tr>
+            <td><b>🧭 Bing</b></td>
+            <td><input class="inp b-cell" id="b_b_q" type="text" placeholder="Rumus..."></td>
+            <td><select class="inp b-cell" id="b_b_u"><option value="">Pilih...</option><option>Ya, URL jelas</option><option>Sebagian</option><option>Tidak jelas</option></select></td>
+            <td><input class="inp b-cell" id="b_b_d" type="text" placeholder=".go.id / .com..."></td>
+            <td><input class="inp b-cell" id="b_b_n" type="text" placeholder="Catatan hasil..."></td>
+          </tr>
+          <tr>
+            <td><b>🟣 Yahoo</b></td>
+            <td><input class="inp b-cell" id="b_y_q" type="text" placeholder="Rumus..."></td>
+            <td><select class="inp b-cell" id="b_y_u"><option value="">Pilih...</option><option>Ya, URL jelas</option><option>Sebagian</option><option>Tidak jelas</option></select></td>
+            <td><input class="inp b-cell" id="b_y_d" type="text" placeholder="Domain..."></td>
+            <td><input class="inp b-cell" id="b_y_n" type="text" placeholder="Catatan hasil..."></td>
+          </tr>
+          <tr>
+            <td><b>🤖 AI Chatbot</b></td>
+            <td><input class="inp b-cell" id="b_a_q" type="text" placeholder="Prompt..."></td>
+            <td><select class="inp b-cell" id="b_a_u"><option value="">Pilih...</option><option>Ya, URL jelas</option><option>Sebagian</option><option>Tidak ada sumber</option></select></td>
+            <td><input class="inp b-cell" id="b_a_d" type="text" placeholder="Ada/tidak rujukan..."></td>
+            <td><input class="inp b-cell" id="b_a_n" type="text" placeholder="Ada halusinasi?"></td>
+          </tr>
+        </table>
+      </div>
+      <label for="battleNotes" style="font-weight:700;display:block;margin-top:10px">🧠 Kesimpulan Analisis Kelompok:</label>
+      <textarea class="inp" id="battleNotes" rows="3" placeholder="Platform mana yang paling akurat? Mengapa? Apakah AI memberi informasi keliru/halusinasi?"></textarea>
+    </div>
+
+    <!-- Tahap 4: Proyek Mini & Ekspor -->
+    <div class="card lkpd-stage">
+      <span class="stage-pill">Tahap 4 · Tantangan Inovasi (Minimal 3 Operator)</span>
+      <p style="margin:4px 0 10px;color:var(--ink-soft)">Rancang pencarian terbaik untuk topik hobi, game, atau pelajaran favoritmu dengan <b>minimal 3 operator gabungan</b>, lalu nilai validitas sumber terbaik yang kamu temukan.</p>
+      <div class="grid-2">
+        <div>
+          <label for="inoTopic" style="font-weight:700">🎮 Topik Favorit:</label>
+          <input class="inp" id="inoTopic" type="text" placeholder="Contoh: Strategi catur / Matematika vektor / Game">
+        </div>
+        <div>
+          <label for="inoScore" style="font-weight:700">🛡️ Skor Validitas Sumber (1–6 kriteria):</label>
+          <select class="inp" id="inoScore">
+            <option value="">Pilih penilaian...</option>
+            <option>6/6 · Sangat Layak Dipercaya</option>
+            <option>5/6 · Layak Dipercaya</option>
+            <option>3-4/6 · Cukup, Perlu Cek Ulang</option>
+            <option>1-2/6 · Waspada / Meragukan</option>
+          </select>
+        </div>
+      </div>
+      <label for="inoQuery" style="font-weight:700;display:block;margin-top:6px">⌨️ Rumus Pencarian Inovasi (otomatis mendeteksi operator):</label>
+      <input class="inp" id="inoQuery" type="text" placeholder='Contoh: "turnamen catur pelajar" site:go.id OR site:ac.id filetype:pdf -iklan' style="font-family:var(--font-mono)">
+      <div class="op-pills" id="ino-pills"></div>
+      <div id="ino-msg" style="font-size:13.5px;font-weight:700;margin-bottom:10px"></div>
+      <label for="inoSource" style="font-weight:700">🔗 Judul & Link Sumber Valid yang Ditemukan:</label>
+      <input class="inp" id="inoSource" type="text" placeholder="Tempel URL atau judul artikel terpercaya yang berhasil ditemukan...">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-pri btn-sm" id="ino-test" type="button">🔍 Uji Rumus di Google ↗</button>
+        <button class="btn btn-sec btn-sm" id="copy-lkpd" type="button">📋 Salin Laporan LKPD Lengkap</button>
+        <button class="btn btn-soft btn-sm" id="print-lkpd" type="button">🖨️ Cetak / Simpan PDF</button>
+      </div>
+    </div>
+
+    <div class="tip ok">
+      <span class="tip-ico">🏆</span>
+      <div><b>Tantangan Inovasi:</b> rancang pencarian dengan minimal 3 operator untuk topik favoritmu, lalu unggah <i>screenshot</i> ke Padlet kelas.</div>
+    </div>
+  </section>
+
+  <section id="asesmen" class="reveal">
+    <div class="sec-head">
+      <span class="tag">EVALUASI & RUBRIK</span>
+      <h2>Asesmen, Kalkulator Rubrik & Refleksi Diri</h2>
+    </div>
+    <p class="sub">Ketuk skor pada setiap aspek di bawah untuk menghitung nilai keterampilan LKPD secara otomatis (untuk guru maupun penilaian antarteman).</p>
+    <div class="tablewrap">
+      <table id="rubrikTable">
+        <tr>
+          <th>Aspek (rubrik ketepatan sintaks)</th>
+          <th><span class="rub-3">Sangat Baik (3)</span></th>
+          <th><span class="rub-2">Cukup (2)</span></th>
+          <th><span class="rub-1">Perlu Bimbingan (1)</span></th>
+        </tr>
+        <tr>
+          <td><b>Penggunaan operator</b></td>
+          <td><button type="button" class="rub-btn" data-r="0" data-v="3">Semua operator tepat</button></td>
+          <td><button type="button" class="rub-btn" data-r="0" data-v="2">Sebagian tepat</button></td>
+          <td><button type="button" class="rub-btn" data-r="0" data-v="1">Banyak salah</button></td>
+        </tr>
+        <tr>
+          <td><b>Jumlah variabel</b></td>
+          <td><button type="button" class="rub-btn" data-r="1" data-v="3">3 operator atau lebih</button></td>
+          <td><button type="button" class="rub-btn" data-r="1" data-v="2">2 operator</button></td>
+          <td><button type="button" class="rub-btn" data-r="1" data-v="1">1 operator</button></td>
+        </tr>
+        <tr>
+          <td><b>Kesesuaian hasil</b></td>
+          <td><button type="button" class="rub-btn" data-r="2" data-v="3">Hasil spesifik dan relevan</button></td>
+          <td><button type="button" class="rub-btn" data-r="2" data-v="2">Cukup relevan</button></td>
+          <td><button type="button" class="rub-btn" data-r="2" data-v="1">Tidak relevan</button></td>
+        </tr>
+        <tr>
+          <td><b>Validasi sumber</b></td>
+          <td><button type="button" class="rub-btn" data-r="3" data-v="3">Sumber valid dan disebutkan</button></td>
+          <td><button type="button" class="rub-btn" data-r="3" data-v="2">Sebagian disebutkan</button></td>
+          <td><button type="button" class="rub-btn" data-r="3" data-v="1">Tidak diperiksa</button></td>
+        </tr>
+      </table>
+    </div>
+    <div class="eval-summary">
+      <div>
+        <small style="color:var(--ink-soft);font-weight:700">NILAI KETERAMPILAN OTOMATIS</small><br>
+        <strong id="rub-score" style="font-size:20px">Belum dinilai (0 / 12)</strong>
+      </div>
+      <div id="rub-grade" style="font-weight:800;font-size:15px">Ketuk pilihan pada tabel di atas</div>
+    </div>
+
+    <h3>🪞 Refleksi Diri Pembelajaran</h3>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <label class="chk"><input type="checkbox" class="ref-chk" id="ref0"><span>Saya bisa membedakan peramban web dan mesin pencari.</span></label>
+          <label class="chk"><input type="checkbox" class="ref-chk" id="ref1"><span>Saya mampu menggabungkan ≥ 3 operator pencarian.</span></label>
+        </div>
+        <div>
+          <label class="chk"><input type="checkbox" class="ref-chk" id="ref2"><span>Saya mampu mengenali URL resmi vs link jebakan/hoaks.</span></label>
+          <label class="chk"><input type="checkbox" class="ref-chk" id="ref3"><span>Saya selalu memverifikasi jawaban AI sebelum mengutipnya.</span></label>
+        </div>
+      </div>
+      <label for="refNote" style="font-weight:700;display:block;margin-top:10px">✍️ Catatan Refleksi (apa hal baru yang paling berguna & bagian mana yang perlu diulang?):</label>
+      <textarea class="inp" id="refNote" rows="2" placeholder="Tulis refleksi jujurmu di sini..."></textarea>
+    </div>
+
+    <details>
+      <summary>🌟 Pengayaan</summary>
+      <p>Rancang pencarian dengan operator lanjutan (misalnya <code>intitle:</code>, <code>OR</code>, <code>after:</code>) untuk memverifikasi satu klaim viral dengan minimal dua sumber terpercaya.</p>
+    </details>
+    <details>
+      <summary>🤝 Remedial</summary>
+      <p>Ulangi misi pencarian satu per satu bersama teman <i>peer-tutor</i> dengan Lembar Kode Rahasia, lalu kerjakan tugas mandiri di rumah dengan pantauan guru.</p>
+    </details>
+  </section>
+
+  <section id="sertifikat" class="reveal">
+    <div class="sec-head">
+      <span class="tag">PENGHARGAAN</span>
+      <h2>Klaim Sertifikat Detektif Digital</h2>
+    </div>
+    <p class="sub">Setelah menyelesaikan materi, game, dan evaluasi, masukkan namamu untuk membuat Sertifikat Agen Resmi yang bisa diunduh sebagai bukti belajar!</p>
+    <div class="cert-wrap">
+      <div class="grid-2">
+        <input class="inp" id="certName" type="text" placeholder="Nama Lengkap Siswa (misal: Andi Pratama)">
+        <input class="inp" id="certClass" type="text" placeholder="Kelas (misal: X.1 · SMA Negeri 3 Takalar)">
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button type="button" class="btn btn-pri" id="certGen">🏅 Buat / Perbarui Sertifikat</button>
+        <button type="button" class="btn btn-sec" id="certDl">⬇️ Unduh Sertifikat (PNG)</button>
+      </div>
+      <canvas id="certCanvas" width="1200" height="780"></canvas>
+    </div>
+  </section>
+
+  <section id="glosarium" class="reveal">
+    <div class="sec-head">
+      <span class="tag">BAGIAN H</span>
+      <h2>Glosarium & Daftar Pustaka</h2>
+    </div>
+    <input class="inp" id="gsearch" type="search" placeholder="🔎 Cari istilah di glosarium (misal: hoaks, domain, operator)...">
+    <div id="gl"></div>
+
+    <h3>📚 Daftar Pustaka</h3>
+    <div class="card" style="font-size:14.5px;line-height:1.8">
+      1. Kemendikbudristek. (2022). <i>Capaian Pembelajaran Mata Pelajaran Informatika Fase E–F</i>. Jakarta: BSKAP.<br>
+      2. Kemendikbudristek. (2021). <i>Informatika untuk SMA Kelas X</i>. Jakarta: Pusat Perbukuan.<br>
+      3. Google Search Help. <i>Refine web searches</i>. support.google.com/websearch
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Modul Digital Informatika · Literasi Digital</strong><br>
+  Disusun oleh Naila Nafisah · SMA Negeri 3 Takalar<br>
+  <span style="display:inline-block;margin-top:8px;font-style:italic">“Google itu pintar, tapi kamu harus lebih pintar memerintahnya.”</span>
+</footer>
+
+<canvas id="confetti"></canvas>
+<div class="modal-backdrop" id="xpModal" role="dialog" aria-modal="true" aria-label="Checklist Progres Detektif">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0">🕵️ Checklist Misi Agen</h3>
+      <button type="button" class="theme-btn" id="xpClose">✕</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 12px">Selesaikan seluruh 6 tantangan di modul ini untuk meraih pangkat <b>Master Detektif Digital</b>:</p>
+    <div id="xpChecklist"></div>
+    <button type="button" class="btn btn-soft btn-sm" id="xpReset" style="margin-top:12px;width:100%">🔄 Reset Progres Tantangan</button>
+  </div>
+</div>
+<button class="fab-top" id="fabTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* Toast Helper */
+let toastTimer;
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* Theme Toggle (persisted) */
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('dd_theme');
+if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme:dark)').matches)) {
+  root.setAttribute('data-theme', 'dark');
+  $('#themeBtn').textContent = '☀️';
+}
+$('#themeBtn').onclick = () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('dd_theme', next);
+  $('#themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+};
+
+/* Scroll Progress, Scrollspy & Back-to-top */
+const navLinks = $$('.nav-scroll a');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - innerHeight;
+  $('#bar').style.width = (max > 0 ? (scrollY / max * 100) : 0) + '%';
+  $('#fabTop').classList.toggle('show', scrollY > 420);
+});
+$('#fabTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      const id = '#' + en.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-35% 0px -55% 0px' });
+$$('main section').forEach(sec => spy.observe(sec));
+
+/* Reveal on Scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(x => { if (x.isIntersecting) x.target.classList.add('in'); });
+}, { threshold: 0.06 });
+$$('.reveal').forEach(e => io.observe(e));
+
+/* Hero Typing Effect */
+const demoQueries = [
+  '"sejarah Takalar" site:go.id filetype:pdf',
+  '"Kurikulum Merdeka" -SD site:kemdikbud.go.id',
+  'beasiswa OR "bantuan pendidikan" site:go.id'
+];
+let dIdx = 0, cIdx = 0, del = false;
+function typeLoop() {
+  const txt = demoQueries[dIdx];
+  $('#hero-type').textContent = txt.slice(0, cIdx);
+  if (!del) {
+    if (cIdx < txt.length) { cIdx++; setTimeout(typeLoop, 46); }
+    else { del = true; setTimeout(typeLoop, 2000); }
+  } else {
+    if (cIdx > 0) { cIdx--; setTimeout(typeLoop, 22); }
+    else { del = false; dIdx = (dIdx + 1) % demoQueries.length; setTimeout(typeLoop, 350); }
+  }
+}
+typeLoop();
+
+/* Confetti Effect */
+function launchConfetti() {
+  const cvs = $('#confetti');
+  const ctx = cvs.getContext('2d');
+  cvs.width = innerWidth;
+  cvs.height = innerHeight;
+  const cols = ['#5646ff', '#00b8a9', '#ff7043', '#fcd34d', '#a5f3fc'];
+  const parts = Array.from({ length: 85 }, () => ({
+    x: Math.random() * cvs.width,
+    y: -20 - Math.random() * 140,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 8,
+    vy: 3 + Math.random() * 4.5,
+    vx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360,
+    vr: (Math.random() - 0.5) * 10,
+    c: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  let frame = 0;
+  (function draw() {
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    parts.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (++frame < 120) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, cvs.width, cvs.height);
+  })();
+}
+
+/* Sound Effects (Web Audio API) */
+let sfxEnabled = localStorage.getItem('dd_sfx') !== '0';
+let audioCtx = null;
+function updateSfxIcon() { $('#sfxBtn').textContent = sfxEnabled ? '🔊' : '🔇'; }
+updateSfxIcon();
+$('#sfxBtn').onclick = () => {
+  sfxEnabled = !sfxEnabled;
+  localStorage.setItem('dd_sfx', sfxEnabled ? '1' : '0');
+  updateSfxIcon();
+  if (sfxEnabled) playSfx('ok');
+};
+function playSfx(type) {
+  if (!sfxEnabled) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const tone = (freq, dur, delay = 0, wave = 'sine', vol = 0.08) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = wave;
+      o.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(vol, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + delay); o.stop(now + delay + dur);
+    };
+    if (type === 'ok') { tone(587, 0.12, 0); tone(880, 0.18, 0.09); }
+    else if (type === 'bad') { tone(240, 0.18, 0, 'triangle', 0.09); tone(180, 0.22, 0.12, 'triangle', 0.09); }
+    else if (type === 'win') { tone(523, 0.12, 0); tone(659, 0.12, 0.1); tone(784, 0.14, 0.2); tone(1046, 0.3, 0.32); }
+  } catch (e) {}
+}
+
+/* Progress / XP Tracker + Modal Checklist */
+const defaultProg = { flip: false, lab: false, valid: false, game: false, quiz: false, lkpd: false };
+const progressState = Object.assign({}, defaultProg, JSON.parse(localStorage.getItem('dd_prog') || '{}'));
+let lastQuizScore = Number(localStorage.getItem('dd_quiz_sc') || 0);
+let lastGameScore = Number(localStorage.getItem('dd_game_sc') || 0);
+
+function getRankInfo(done) {
+  const ranks = [
+    ['🔎', 'Pemula', 'Detektif Pemula'],
+    ['🕵️', 'Penyelidik', 'Penyelidik Muda'],
+    ['⚡', 'Agen', 'Agen Informasi'],
+    ['🛡️', 'Analis', 'Analis Validitas'],
+    ['🎯', 'Spesialis', 'Spesialis Operator'],
+    ['🏅', 'Senior', 'Detektif Senior'],
+    ['🏆', 'Master', 'Master Detektif Digital']
+  ];
+  return ranks[Math.min(done, ranks.length - 1)];
+}
+
+function updateMissionProgress() {
+  localStorage.setItem('dd_prog', JSON.stringify(progressState));
+  const done = Object.values(progressState).filter(Boolean).length;
+  const total = Object.keys(progressState).length;
+  const pct = Math.round((done / total) * 100);
+  $('#xp-val').textContent = pct + '%';
+  $('#mission-pct').textContent = `${done} / ${total} Tantangan`;
+  $('#mission-fill').style.width = pct + '%';
+  const r = getRankInfo(done);
+  $('#rank-ico').textContent = r[0];
+  $('#xp-rank').textContent = '· ' + r[1];
+  $('#rank-name').textContent = r[2];
+  if (typeof drawCertificate === 'function') drawCertificate();
+}
+
+const missionLabels = [
+  ['flip', '🃏 Balik Kartu Peramban vs Mesin Pencari'],
+  ['lab', '🔬 Rakit ≥ 2 Operator di Lab Rumus'],
+  ['valid', '🛡️ Uji Meter Validitas Sumber (≥ 5 kriteria)'],
+  ['game', '🎮 Tamatkan 5 Kasus Game Detektif'],
+  ['quiz', '📝 Selesaikan Evaluasi 10 Soal'],
+  ['lkpd', '⚔️ Verifikasi ≥ 3 Misi di LKPD']
+];
+$('#xpBtn').onclick = () => {
+  $('#xpChecklist').innerHTML = missionLabels.map(([k, lbl]) => `
+    <div class="chk-item">
+      <span>${lbl}</span>
+      <span>${progressState[k] ? '✅ Selesai' : '⏳ Belum'}</span>
+    </div>
+  `).join('');
+  $('#xpModal').classList.add('open');
+};
+$('#xpClose').onclick = () => $('#xpModal').classList.remove('open');
+$('#xpModal').onclick = e => { if (e.target === $('#xpModal')) $('#xpModal').classList.remove('open'); };
+$('#xpReset').onclick = () => {
+  Object.assign(progressState, defaultProg);
+  localStorage.removeItem('dd_prog');
+  updateMissionProgress();
+  $('#xpBtn').click();
+  showToast('🔄 Progres tantangan direset.');
+};
+updateMissionProgress();
+
+/* Copy Code Chips */
+$$('.copy-code').forEach(el => {
+  el.onclick = () => {
+    navigator.clipboard?.writeText(el.textContent).then(() => showToast('📋 Disalin: ' + el.textContent));
+  };
+});
+
+/* 3-State Flip Cards */
+$$('.flip-card').forEach(b => {
+  let s = 0;
+  b.dataset.orig = b.querySelector('.flip-body').innerHTML;
+  b.onclick = () => {
+    s = (s + 1) % 3;
+    b.classList.remove('flipped-1', 'flipped-2');
+    if (s === 1) b.classList.add('flipped-1');
+    if (s === 2) b.classList.add('flipped-2');
+    b.querySelector('.flip-body').innerHTML = s === 0 ? b.dataset.orig : s === 1 ? b.dataset.a : b.dataset.b;
+    b.querySelectorAll('.flip-dots i').forEach((d, idx) => d.classList.toggle('on', idx === s));
+    if (s > 0 && !progressState.flip) { progressState.flip = true; updateMissionProgress(); }
+  };
+});
+
+/* Crawling / Indexing / Ranking Stepper & Pipeline Animation */
+$$('.step').forEach(b => {
+  b.onclick = () => {
+    $$('.step').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    $('#howt').textContent = b.dataset.t;
+  };
+});
+let animRunning = false;
+$('#play').onclick = () => {
+  if (animRunning) return;
+  animRunning = true;
+  const b = $$('.pb'), k = $('#pkt');
+  let i = 0;
+  b.forEach(x => x.classList.remove('on'));
+  k.style.left = '16%';
+  (function nx() {
+    if (i >= 3) { animRunning = false; return; }
+    b.forEach(x => x.classList.remove('on'));
+    b[i].classList.add('on');
+    k.style.left = (i * 34 + 16) + '%';
+    $('#howt').textContent = b[i].dataset.t;
+    i++;
+    setTimeout(nx, 1450);
+  })();
+};
+
+/* Laboratorium Rumus Pro */
+const on = {};
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+function build() {
+  const kw = $('#kw').value.trim() || 'topik';
+  const siteVal = $('#lab-site')?.value || 'go.id';
+  const fileVal = $('#lab-file')?.value || 'pdf';
+  const minusWord = ($('#lab-minus')?.value || 'SD').trim().replace(/\s+/g, '') || 'SD';
+
+  const p = [], htmlParts = [], ex = [];
+  if (on.intitle) {
+    const core = on.quote ? `"${kw}"` : kw.split(/\s+/)[0];
+    p.push('intitle:' + core);
+    htmlParts.push(`<span class="tok-op">intitle:</span>${escapeHtml(core)}`);
+    ex.push('intitle: kata harus muncul di judul halaman.');
+    if (on.quote && kw.includes(' ')) ex.unshift('Tanda kutip: frasa dicari persis.');
+  } else if (on.quote) {
+    p.push('"' + kw + '"');
+    htmlParts.push(`<span class="tok-quote">"${escapeHtml(kw)}"</span>`);
+    ex.push('Tanda kutip: frasa dicari persis.');
+  } else {
+    p.push(kw);
+    htmlParts.push(escapeHtml(kw));
+  }
+  if (on.or) {
+    p.push('OR "berita"');
+    htmlParts.push(`<span class="tok-op">OR</span> <span class="tok-quote">"berita"</span>`);
+    ex.push('OR: hasil boleh memuat salah satu kata.');
+  }
+  if (on.minus) {
+    p.push('-' + minusWord);
+    htmlParts.push(`<span class="tok-minus">-${escapeHtml(minusWord)}</span>`);
+    ex.push(`-${minusWord}: kata “${minusWord}” dikecualikan.`);
+  }
+  if (on.site) {
+    p.push('site:' + siteVal);
+    htmlParts.push(`<span class="tok-op">site:</span>${escapeHtml(siteVal)}`);
+    ex.push(`site:${siteVal}: dibatasi ke domain .${siteVal}.`);
+  }
+  if (on.file) {
+    p.push('filetype:' + fileVal);
+    htmlParts.push(`<span class="tok-op">filetype:</span>${escapeHtml(fileVal)}`);
+    ex.push(`filetype:${fileVal}: hanya berkas ${fileVal.toUpperCase()}.`);
+  }
+  if (on.after) {
+    p.push('after:2024');
+    htmlParts.push(`<span class="tok-op">after:</span>2024`);
+    ex.push('after:2024: hanya artikel/dokumen terbitan terbaru.');
+  }
+  const f = p.join(' ');
+  $('#out').innerHTML = htmlParts.join(' ');
+  $('#out').dataset.raw = f;
+  const n = Object.values(on).filter(Boolean).length;
+  const cnt = $('#op-count');
+  cnt.textContent = n >= 3 ? `🏆 ${n} Operator Aktif (Target Tercapai!)` : `${n} Operator Aktif`;
+  cnt.classList.toggle('goal', n >= 3);
+  $('#exp').textContent = (ex.join(' ') || 'Belum ada operator. Hidupkan beberapa chip di atas untuk merakit rumus.') + (n >= 3 ? ' Keren, ini sudah minimal 3 operator!' : '');
+  $('#go').href = 'https://www.google.com/search?q=' + encodeURIComponent(f);
+  $('#go-bing').href = 'https://www.bing.com/search?q=' + encodeURIComponent(f);
+  if (n >= 2 && !progressState.lab) { progressState.lab = true; updateMissionProgress(); }
+}
+$$('#ops button').forEach(b => {
+  b.onclick = () => {
+    on[b.dataset.o] = !on[b.dataset.o];
+    b.classList.toggle('on');
+    build();
+  };
+});
+$('#kw').oninput = build;
+$('#lab-site').onchange = build;
+$('#lab-file').onchange = build;
+$('#lab-minus').oninput = build;
+$('#copy-lab').onclick = () => {
+  const raw = $('#out').dataset.raw || '';
+  navigator.clipboard?.writeText(raw).then(() => showToast('📋 Rumus disalin: ' + raw));
+};
+build();
+
+/* AI vs Search Scenario Picker */
+const picks = [
+  ['Mencari rujukan untuk daftar pustaka makalah', 'Mesin pencari', 'Pilih sumber asli yang dapat ditelusuri.'],
+  ['Mencari dokumen atau pengumuman resmi', 'Mesin pencari', 'Gunakan operator site: dan filetype:.'],
+  ['Memahami konsep rumit dengan bahasa sederhana', 'AI', 'Lalu tetap verifikasi dengan sumber asli.'],
+  ['Merangkum teks yang sudah kamu miliki', 'AI', 'Periksa kembali ketepatan isi rangkuman.']
+];
+$('#pick').innerHTML = picks.map((p, i) => `
+  <div class="card pick-card" style="margin:0">
+    <b>${p[0]}</b>
+    <div class="pick-btns">
+      <button class="opt opt-inline" data-i="${i}" data-v="Mesin pencari">🔍 Mesin pencari</button>
+      <button class="opt opt-inline" data-i="${i}" data-v="AI">🤖 AI</button>
+    </div>
+    <div id="pk${i}" style="font-size:14px"></div>
+  </div>
+`).join('');
+$$('#pick .opt').forEach(b => {
+  b.onclick = () => {
+    const i = b.dataset.i, p = picks[i], ok = b.dataset.v === p[1];
+    const sibs = b.parentElement.querySelectorAll('.opt');
+    sibs.forEach(s => s.classList.remove('good', 'bad'));
+    b.classList.add(ok ? 'good' : 'bad');
+    $('#pk' + i).innerHTML = (ok ? '<b style="color:var(--sec)">✅ Tepat!</b> ' : '<b style="color:var(--danger)">❌ Kurang tepat.</b> Jawabannya <b>' + p[1] + '</b>. ') + p[2];
+  };
+});
+
+/* Validity Checklist */
+const cq = [
+  'Domain/situs: apakah dari lembaga jelas? (.go.id, .ac.id, .sch.id, .edu)',
+  'Penulis: apakah penulis atau lembaganya jelas dan kompeten?',
+  'Tanggal: apakah informasinya masih terbaru?',
+  'Bukti: adakah data, kutipan, atau rujukan pendukung?',
+  'Perbandingan: apakah ditemukan di minimal dua sumber terpercaya lain?',
+  'Bahasa dan judul: apakah tidak provokatif atau memancing emosi?'
+];
+$('#chks').innerHTML = cq.map(t => `<label class="chk"><input type="checkbox"><span>${t}</span></label>`).join('');
+function mt() {
+  const chks = $$('#chks input');
+  chks.forEach(c => c.closest('.chk').classList.toggle('checked', c.checked));
+  const n = chks.filter(c => c.checked).length;
+  const p = (n / 6) * 100;
+  const fill = $('#mt');
+  fill.style.width = p + '%';
+  if (n <= 2) {
+    fill.style.background = 'var(--danger)';
+    $('#mtt').innerHTML = `<span style="color:var(--danger)">${n}/6 · Waspada, sumber belum layak dipercaya</span>`;
+  } else if (n <= 4) {
+    fill.style.background = 'var(--warn)';
+    $('#mtt').innerHTML = `<span style="color:var(--warn)">${n}/6 · Cukup, periksa lagi sebelum dipakai</span>`;
+  } else {
+    fill.style.background = 'var(--sec)';
+    $('#mtt').innerHTML = `<span style="color:var(--sec)">${n}/6 · Sumber tergolong layak dipercaya!</span>`;
+    if (!progressState.valid) { progressState.valid = true; updateMissionProgress(); }
+  }
+}
+$$('#chks input').forEach(i => i.onchange = mt);
+mt();
+
+/* URL X-Ray Anatomy Inspector */
+function inspectUrl(raw) {
+  const val = raw.trim();
+  if (!val) { $('#xray-parts').innerHTML = ''; $('#xray-verdict').textContent = ''; return; }
+  try {
+    const u = new URL(/^https?:\/\//i.test(val) ? val : 'https://' + val);
+    const parts = u.hostname.split('.');
+    let rootDom = u.hostname, subDom = '';
+    if (parts.length > 2) {
+      const twoTld = /\.(co|go|ac|sch|or|web|net)\.id$/i.test(u.hostname);
+      const keep = twoTld ? 3 : 2;
+      if (parts.length > keep) {
+        subDom = parts.slice(0, parts.length - keep).join('.');
+        rootDom = parts.slice(parts.length - keep).join('.');
+      }
+    }
+    $('#xray-parts').innerHTML = `
+      <div class="xray-seg seg-proto"><small>Protokol</small>${escapeHtml(u.protocol)}//</div>
+      ${subDom ? `<div class="xray-seg seg-sub"><small>Subdomain</small>${escapeHtml(subDom)}.</div>` : ''}
+      <div class="xray-seg seg-dom"><small>Domain Utama (Pemilik Asli!)</small>${escapeHtml(rootDom)}</div>
+      ${u.pathname && u.pathname !== '/' ? `<div class="xray-seg seg-path"><small>Lokasi Halaman</small>${escapeHtml(u.pathname)}</div>` : ''}
+    `;
+    const isOfficial = /\.(go\.id|ac\.id|sch\.id|edu)$/i.test(rootDom);
+    const isSuspect = /\.(xyz|top|tk|click|info)$/i.test(rootDom) || /blogspot|wordpress/i.test(rootDom);
+    const isHttp = u.protocol === 'http:';
+    if (isOfficial && !isHttp) {
+      $('#xray-verdict').innerHTML = `<span style="color:var(--sec)">✅ Domain utama <code>${escapeHtml(rootDom)}</code> adalah lembaga resmi dan memakai koneksi terenkripsi HTTPS.</span>`;
+    } else if (subDom && /go\.id|kemdikbud|bca|bri/i.test(subDom)) {
+      $('#xray-verdict').innerHTML = `<span style="color:var(--danger)">🚨 WASPADA JEBAKAN SUBDOMAIN! Teks resmi sengaja ditaruh di subdomain, padahal pemilik aslinya adalah <code>${escapeHtml(rootDom)}</code>!</span>`;
+    } else if (isSuspect || isHttp) {
+      $('#xray-verdict').innerHTML = `<span style="color:var(--warn)">⚠️ Periksa ekstra! ${isHttp ? 'Koneksi HTTP tidak terenkripsi. ' : ''}Domain <code>${escapeHtml(rootDom)}</code> bukan situs resmi pemerintah/kampus.</span>`;
+    } else {
+      $('#xray-verdict').innerHTML = `<span style="color:var(--pri)">🔎 Pemilik domain asli adalah <code>${escapeHtml(rootDom)}</code>. Tetap cek penulis, tanggal, dan buktinya.</span>`;
+    }
+  } catch (e) {
+    $('#xray-parts').innerHTML = '';
+    $('#xray-verdict').innerHTML = '<span style="color:var(--danger)">Format URL tidak valid.</span>';
+  }
+}
+$$('#xray-presets .xray-btn').forEach(b => {
+  b.onclick = () => {
+    $$('#xray-presets .xray-btn').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    $('#xray-inp').value = b.dataset.url;
+    inspectUrl(b.dataset.url);
+  };
+});
+$('#xray-inp').oninput = e => inspectUrl(e.target.value);
+inspectUrl($('#xray-inp').value);
+
+/* Citation Generator */
+function buildCitation() {
+  const a = $('#cit-auth').value.trim();
+  const y = $('#cit-year').value.trim();
+  const t = $('#cit-title').value.trim();
+  const u = $('#cit-url').value.trim();
+  if (!a && !t) { $('#cit-out').textContent = 'Isi kolom di atas untuk menghasilkan format sitasi otomatis.'; return; }
+  const text = `${a || 'Anonim'}. (${y || 't.t.'}). ${t || 'Judul Dokumen'}. Diakses dari ${u || 'https://...'}`;
+  $('#cit-out').textContent = text;
+}
+['cit-auth', 'cit-year', 'cit-title', 'cit-url'].forEach(id => $('#' + id).addEventListener('input', buildCitation));
+$('#cit-copy').onclick = () => {
+  navigator.clipboard?.writeText($('#cit-out').textContent).then(() => showToast('📋 Sitasi disalin!'));
+};
+
+/* Detective Mini-Game Engine (5 Interactive Cases) */
+const cases = [
+  {
+    type: 'puzzle',
+    badge: 'Kasus 1 · Rakit Kode Rahasia',
+    prompt: 'Atasan agensi butuh berkas <b>PDF</b> resmi mengenai frasa persis <b>"Algoritma Kelas X"</b> hanya dari <b>situs pemerintah</b>, dan <b>buang hasil SD</b>.',
+    tokens: ['"Algoritma Kelas X"', 'filetype:pdf', 'site:go.id', '-SD', 'filetype:docx', 'OR', 'site:com'],
+    validate: sel => sel.includes('"Algoritma Kelas X"') && sel.includes('filetype:pdf') && sel.includes('site:go.id') && sel.includes('-SD') && sel.length === 4,
+    hint: 'Pilih tepat 4 blok: "Algoritma Kelas X", filetype:pdf, site:go.id, dan -SD.'
+  },
+  {
+    type: 'choice',
+    badge: 'Kasus 2 · Radar Hoaks vs Fakta',
+    prompt: 'Kamu menemukan pesan berantai berikut di grup chat. Setelah mengecek metadata sumbernya, apa keputusanmu?',
+    dossier: {
+      title: '“VIRAL!! MULAI BESOK SEMUA SEKOLAH LIBUR 2 MINGGU DAN DAPAT KUOTA 100GB GRATIS KLIK LINK INI!!”',
+      meta: ['Domain: kabar-heboh99.xyz', 'Penulis: AdminAnonim', 'Tanggal: Tidak ada', 'Bukti resmi: Tidak ada']
+    },
+    options: [
+      '✅ Sumber Valid — langsung bagikan ke grup kelas',
+      '🚨 Hoaks / Meragukan — domain mencurigakan, judul memancing emosi, tanpa sumber resmi',
+      '🤖 Tanya AI saja tanpa mengecek situs pemerintah'
+    ],
+    ans: 1,
+    explain: 'Domain .xyz yang tidak dikenal, huruf kapital berlebihan, tanpa tanggal, dan tanpa rujukan resmi .go.id adalah ciri kuat hoaks/phishing.'
+  },
+  {
+    type: 'choice',
+    badge: 'Kasus 3 · Tangkap Halusinasi AI',
+    prompt: 'Siswa bertanya pada AI Chatbot tentang sejarah SMA Negeri 3 Takalar. Manakah bagian/tindakan paling tepat terkait jawaban AI di bawah?',
+    dossier: {
+      title: 'AI menjawab: “SMA Negeri 3 Takalar didirikan oleh Prof. Dr. X pada tahun 1942 di atas gedung stasiun luar angkasa mini.” (tanpa menyertakan tautan sumber)',
+      meta: ['Platform: AI Chatbot', 'Tautan Rujukan: Kosong', 'Gaya Bahasa: Sangat Meyakinkan']
+    },
+    options: [
+      'Langsung salin ke makalah karena AI terdengar sangat yakin',
+      'Ini contoh Halusinasi AI (fakta mengarang) — wajib diverifikasi lewat mesin pencari & sumber resmi',
+      'Ganti kata kunci dengan -AI agar datanya berubah jadi benar'
+    ],
+    ans: 1,
+    explain: 'AI dapat berhalusinasi dengan menyusun klaim keliru memakai bahasa meyakinkan. Untuk daftar pustaka, wajib cek sumber asli yang bisa ditelusuri.'
+  },
+  {
+    type: 'puzzle',
+    badge: 'Kasus 4 · Bos Kode 3+ Operator',
+    prompt: 'Rakit rumus untuk mencari info <b>beasiswa SMA</b> ATAU <b>"KIP Kuliah"</b> khusus dari situs resmi pemerintah.',
+    tokens: ['beasiswa SMA', 'OR', '"KIP Kuliah"', 'site:go.id', 'or', 'site: go.id', '-kuliah'],
+    validate: sel => sel.includes('beasiswa SMA') && sel.includes('OR') && sel.includes('"KIP Kuliah"') && sel.includes('site:go.id') && sel.length === 4,
+    hint: 'Ingat! OR wajib huruf kapital dan setelah site: tidak boleh ada spasi.'
+  },
+  {
+    type: 'choice',
+    badge: 'Kasus 5 · Duel Domain Terpercaya',
+    prompt: 'Kamu ingin mengutip aturan resmi Kurikulum Merdeka untuk tugas sekolah. Hasil pencarian mana yang paling layak dijadikan rujukan utama?',
+    options: [
+      'kurikulum-gratis-lengkap.blogspot.com (tidak ada nama penulis & tanggal)',
+      'kurikulum.kemdikbud.go.id (dokumen PDF resmi Kemendikbudristek 2024)',
+      'tugas-sekolah-viral.info (banyak iklan pop-up unduhan)'
+    ],
+    ans: 1,
+    explain: 'Domain resmi pemerintah (.go.id) dengan lembaga jelas dan tanggal terbaru merupakan rujukan utama yang valid.'
+  }
+];
+
+let gIdx = 0, gLives = 3, gScore = 0, gCombo = 0, gTimer = null, gTimeLeft = 35, gStarted = false, gSlot = [];
+
+function updateGameHud() {
+  $('#g-lives').textContent = gLives;
+  $('#g-score').textContent = gScore;
+  $('#g-lvl').textContent = Math.min(gIdx + 1, cases.length);
+  $('#g-combo').textContent = gCombo;
+  $('#g-combo-box').style.display = gCombo >= 2 ? 'inline-flex' : 'none';
+}
+
+function stopGameTimer() {
+  if (gTimer) { clearInterval(gTimer); gTimer = null; }
+}
+
+function startCaseTimer() {
+  stopGameTimer();
+  gTimeLeft = 35;
+  $('#g-tbar').style.width = '100%';
+  gTimer = setInterval(() => {
+    gTimeLeft -= 0.25;
+    const pct = Math.max(0, (gTimeLeft / 35) * 100);
+    $('#g-tbar').style.width = pct + '%';
+    if (gTimeLeft <= 0) {
+      stopGameTimer();
+      handleGameWrong('⏰ Waktu habis! -1 Nyawa.');
+    }
+  }, 250);
+}
+
+function renderGameIntro() {
+  stopGameTimer();
+  gStarted = false;
+  $('#g-tbar').style.width = '100%';
+  $('#g-stage').innerHTML = `
+    <div class="case-file" style="text-align:center;padding:28px 18px">
+      <div style="font-size:44px;margin-bottom:8px">🕵️‍♂️⚡</div>
+      <h3 style="justify-content:center;margin:0 0 8px;color:#fff">Siap Menjadi Agen Detektif Digital?</h3>
+      <p style="color:#cbd5e1;max-width:560px;margin:0 auto 18px">Selesaikan <b>5 kasus nyata</b>: rakit blok kode operator, deteksi hoaks, dan tangkap halusinasi AI. Jaga <b>3 Nyawa</b> dan kumpulkan <b>Combo</b> setinggi mungkin!</p>
+      <button type="button" class="btn" id="g-start">▶ Mulai Misi Game</button>
+    </div>
+  `;
+  $('#g-start').onclick = () => {
+    gStarted = true;
+    gIdx = 0; gLives = 3; gScore = 0; gCombo = 0;
+    updateGameHud();
+    renderCase();
+  };
+}
+
+function renderGameEnd(win) {
+  stopGameTimer();
+  if (win) {
+    playSfx('win');
+    launchConfetti();
+    lastGameScore = Math.max(lastGameScore, gScore);
+    localStorage.setItem('dd_game_sc', String(lastGameScore));
+    if (!progressState.game) { progressState.game = true; updateMissionProgress(); }
+  } else {
+    playSfx('bad');
+  }
+  const badge = gScore >= 500 ? '🏆 Agen Legendaris' : win ? '🥇 Agen Terlatih' : '🔎 Agen Magang';
+  $('#g-stage').innerHTML = `
+    <div class="case-file" style="text-align:center;padding:28px 18px">
+      <div style="font-size:48px;margin-bottom:8px">${win ? '🎉' : '💥'}</div>
+      <div class="case-type">${badge}</div>
+      <h3 style="justify-content:center;margin:6px 0;color:#fff">${win ? 'Semua Kasus Berhasil Dipecahkan!' : 'Nyawa Habis! Misi Gagal'}</h3>
+      <p style="color:#cbd5e1;margin-bottom:18px">Skor Akhir: <b style="color:#5eead4">${gScore} XP</b> · Sisa Nyawa: <b>${gLives} ❤️</b></p>
+      <button type="button" class="btn" id="g-again">🔄 Main Lagi</button>
+    </div>
+  `;
+  $('#g-again').onclick = () => {
+    gIdx = 0; gLives = 3; gScore = 0; gCombo = 0;
+    updateGameHud();
+    renderCase();
+  };
+}
+
+function handleGameWrong(msg) {
+  playSfx('bad');
+  gLives--;
+  gCombo = 0;
+  updateGameHud();
+  const sh = $('#gameShell');
+  sh.classList.remove('shake');
+  void sh.offsetWidth;
+  sh.classList.add('shake');
+  if (gLives <= 0) {
+    setTimeout(() => renderGameEnd(false), 600);
+    return;
+  }
+  const fb = $('#g-fb');
+  if (fb) fb.innerHTML = `<span style="color:#fda4af">${msg}</span>`;
+}
+
+function renderCase() {
+  if (gIdx >= cases.length) { renderGameEnd(true); return; }
+  const c = cases[gIdx];
+  updateGameHud();
+  startCaseTimer();
+  gSlot = [];
+
+  if (c.type === 'puzzle') {
+    const shuffled = [...c.tokens].sort(() => Math.random() - 0.5);
+    $('#g-stage').innerHTML = `
+      <div class="case-file">
+        <span class="case-type">${c.badge}</span>
+        <p style="margin:4px 0 12px">${c.prompt}</p>
+        <small style="color:#94a3b8">Ketuk blok di bawah untuk menyusun rumus (ketuk blok di kotak atas untuk menghapus):</small>
+        <div class="token-slot" id="g-slot"><span style="opacity:.5;font-size:13px">Rumusmu muncul di sini...</span></div>
+        <div class="token-tray" id="g-tray">
+          ${shuffled.map((t, idx) => `<button type="button" class="tok-btn" data-idx="${idx}" data-tok='${escapeHtml(t)}'>${escapeHtml(t)}</button>`).join('')}
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+          <button type="button" class="btn btn-sec btn-sm" id="g-check-puz">⚡ Kunci Jawaban</button>
+          <button type="button" class="btn btn-soft btn-sm" id="g-clear-puz" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16)">Bersihkan</button>
+        </div>
+        <div class="fb" id="g-fb"></div>
+      </div>
+    `;
+    const refreshSlot = () => {
+      const sl = $('#g-slot');
+      if (!gSlot.length) {
+        sl.innerHTML = '<span style="opacity:.5;font-size:13px">Rumusmu muncul di sini...</span>';
+      } else {
+        sl.innerHTML = gSlot.map((item, pos) => `<button type="button" class="tok-btn in-slot" data-pos="${pos}">${escapeHtml(item.tok)} ✕</button>`).join('');
+        $$('#g-slot .in-slot').forEach(btn => {
+          btn.onclick = () => {
+            const removed = gSlot.splice(+btn.dataset.pos, 1)[0];
+            $(`#g-tray [data-idx="${removed.idx}"]`)?.classList.remove('used');
+            refreshSlot();
+          };
+        });
+      }
+    };
+    $$('#g-tray .tok-btn').forEach(btn => {
+      btn.onclick = () => {
+        btn.classList.add('used');
+        gSlot.push({ idx: btn.dataset.idx, tok: btn.textContent });
+        refreshSlot();
+      };
+    });
+    $('#g-clear-puz').onclick = () => {
+      gSlot = [];
+      $$('#g-tray .tok-btn').forEach(b => b.classList.remove('used'));
+      refreshSlot();
+    };
+    $('#g-check-puz').onclick = () => {
+      const picked = gSlot.map(x => x.tok);
+      if (c.validate(picked)) {
+        playSfx('ok');
+        stopGameTimer();
+        gCombo++;
+        const bonus = 100 + Math.round(gTimeLeft * 2) + (gCombo > 1 ? gCombo * 20 : 0);
+        gScore += bonus;
+        updateGameHud();
+        $('#g-fb').innerHTML = `<span style="color:#5eead4">✅ Tepat sekali! +${bonus} XP</span> <button type="button" class="btn btn-sm" id="g-next" style="margin-left:8px">Lanjut Kasus →</button>`;
+        $('#g-check-puz').disabled = true;
+        $('#g-next').onclick = () => { gIdx++; renderCase(); };
+      } else {
+        handleGameWrong('❌ Kurang tepat! ' + c.hint);
+      }
+    };
+  } else {
+    $('#g-stage').innerHTML = `
+      <div class="case-file">
+        <span class="case-type">${c.badge}</span>
+        <p style="margin:4px 0 10px">${c.prompt}</p>
+        ${c.dossier ? `
+          <div class="dossier-card">
+            <b>${c.dossier.title}</b>
+            <div class="dossier-meta">${c.dossier.meta.map(m => `<span>${m}</span>`).join('')}</div>
+          </div>` : ''}
+        <div class="game-opts">
+          ${c.options.map((o, i) => `<button type="button" class="g-opt" data-i="${i}">${o}</button>`).join('')}
+        </div>
+        <div class="fb" id="g-fb"></div>
+      </div>
+    `;
+    $$('.g-opt').forEach(btn => {
+      btn.onclick = () => {
+        const i = +btn.dataset.i;
+        if (i === c.ans) {
+          playSfx('ok');
+          stopGameTimer();
+          $$('.g-opt').forEach(x => x.disabled = true);
+          btn.classList.add('good');
+          gCombo++;
+          const bonus = 100 + Math.round(gTimeLeft * 2) + (gCombo > 1 ? gCombo * 20 : 0);
+          gScore += bonus;
+          updateGameHud();
+          $('#g-fb').innerHTML = `<span style="color:#5eead4">✅ Analisis tepat! +${bonus} XP — ${c.explain}</span><br><button type="button" class="btn btn-sm" id="g-next" style="margin-top:10px">Lanjut Kasus →</button>`;
+          $('#g-next').onclick = () => { gIdx++; renderCase(); };
+        } else {
+          btn.classList.add('bad');
+          btn.disabled = true;
+          handleGameWrong('❌ Bukan itu! -1 Nyawa. Coba analisis lagi petunjuknya.');
+        }
+      };
+    });
+  }
+}
+
+$('#g-restart').onclick = () => {
+  gIdx = 0; gLives = 3; gScore = 0; gCombo = 0;
+  updateGameHud();
+  if (gStarted) renderCase(); else renderGameIntro();
+};
+renderGameIntro();
+
+/* Evaluasi Formatif (10 Soal HOTS + Pembahasan Langsung) */
+const Q = [
+  ['Perbedaan peramban web dan mesin pencari yang tepat adalah ....',
+   ['Keduanya sama', 'Peramban untuk membuka halaman web, mesin pencari untuk mencari halaman web', 'Peramban hanya memutar video', 'Mesin pencari hanya ada di ponsel'], 1,
+   'Peramban (Chrome/Edge) adalah aplikasi pembuka halaman web, sedangkan mesin pencari (Google/Bing) adalah layanan pencari informasi.'],
+  ['Rumus untuk mencari berkas PDF modul informatika dari situs pemerintah adalah ....',
+   ['modul informatika pdf go.id', 'modul informatika -pdf site:go.id', 'modul informatika filetype:pdf site:go.id', '"modul informatika" OR pdf go.id'], 2,
+   'Operator filetype:pdf membatasi format berkas dan site:go.id membatasi domain pemerintah tanpa spasi setelah titik dua.'],
+  ['Rumus laptop OR notebook menghasilkan ....',
+   ['Halaman yang memuat kedua kata saja', 'Halaman tanpa kata laptop', 'Halaman yang memuat laptop atau notebook', 'Berkas laptop berformat notebook'], 2,
+   'Operator OR (huruf kapital) meluaskan pencarian agar menampilkan halaman yang memuat salah satu atau kedua istilah.'],
+  ['AI tidak boleh jadi satu-satunya rujukan karena ....',
+   ['AI bisa berhalusinasi dan sumbernya tidak selalu jelas', 'AI selalu lebih lambat dari Google', 'AI tidak bisa dipakai di sekolah', 'AI hanya menjawab dengan gambar'], 0,
+   'Halusinasi AI membuat chatbot bisa mengarang fakta secara meyakinkan tanpa sumber yang dapat ditelusuri.'],
+  ['Langkah paling tepat saat menerima pesan viral adalah ....',
+   ['Langsung membagikan ke grup kelas', 'Menunggu teman membagikannya', 'Menghapus tanpa membaca', 'Memeriksa di sumber resmi dan membandingkan dengan sumber lain'], 3,
+   'Saring sebelum sharing: cari klarifikasi di domain resmi (site:go.id) dan bandingkan minimal 2 sumber terpercaya.'],
+  ['Jika kamu hanya ingin halaman yang judul artikelnya memuat kata "Literasi Digital" dan terbit setelah tahun 2024, rumus yang tepat adalah ....',
+   ['intitle:"Literasi Digital" after:2024', 'inurl:"Literasi Digital" -2024', '"Literasi Digital" OR 2024', 'filetype:2024 "Literasi Digital"'], 0,
+   'Operator intitle: mewajibkan kata muncul di judul halaman, dan after:2024 menyaring terbitan terbaru setelah 2024.'],
+  ['Perhatikan tautan berikut: https://kemdikbud.go.id.klaim-kuota99.xyz/hadiah. Pemilik domain asli dari tautan tersebut adalah ....',
+   ['kemdikbud.go.id', 'klaim-kuota99.xyz', 'https://', 'hadiah'], 1,
+   'Waspada jebakan subdomain! Bagian paling kanan sebelum garis miring (klaim-kuota99.xyz) adalah pemilik domain aslinya.'],
+  ['Dalam tahap cara kerja mesin pencari, proses ketika robot otomatis menelusuri dan mengumpulkan halaman web di internet disebut ....',
+   ['Ranking', 'Indexing', 'Crawling', 'Phishing'], 2,
+   'Urutannya: Crawling (menjelajah halaman) → Indexing (menyimpan ke indeks) → Ranking (mengurutkan relevansi).'],
+  ['Manakah pernyataan yang benar mengenai Jejak Digital (Digital Footprint)?',
+   ['Riwayat pencarian dan cookies termasuk jejak digital pasif', 'Hanya komentar publik yang terekam di internet', 'Menghapus tab browser menghapus seluruh jejak di server situs', 'Jejak digital hanya dimiliki oleh pembuat website'], 0,
+   'Jejak digital aktif dibuat sadar (unggahan/komentar), sedangkan jejak pasif terekam otomatis (cookies, IP, riwayat pencarian).'],
+  ['Saat mengutip artikel dari situs resmi untuk tugas makalah, tindakan paling etis agar bebas plagiarisme adalah ....',
+   ['Menyalin seluruh paragraf tanpa menuliskan link', 'Meminta AI menulis ulang tanpa membaca sumbernya', 'Menuliskan sitasi lengkap berisi penulis/lembaga, tahun, judul, dan URL', 'Mengganti nama penulis dengan nama sendiri'], 2,
+   'Menuliskan sitasi lengkap menghargai hak cipta dan memudahkan pembaca menelusuri validitas sumber aslinya.']
+];
+let qi = 0, sc = 0;
+function showQuiz() {
+  $('#qsteps').innerHTML = Q.map((_, idx) => `<div class="quiz-dot ${idx < qi ? 'done' : idx === qi ? 'curr' : ''}"></div>`).join('');
+  if (qi >= Q.length) {
+    const score100 = Math.round((sc / Q.length) * 100);
+    lastQuizScore = Math.max(lastQuizScore, score100);
+    localStorage.setItem('dd_quiz_sc', String(lastQuizScore));
+    const m = sc >= 9 ? '🏆 Luar Biasa! Kamu menguasai seluruh materi Detektif Digital!' : sc >= 7 ? '👍 Bagus! Pemahamanmu sudah kuat.' : '📚 Yuk pelajari ulang materi & pembahasan, lalu coba lagi.';
+    $('#quiz').innerHTML = `
+      <div style="text-align:center;padding:12px 0">
+        <div style="font-size:46px">${sc >= 9 ? '🏆' : sc >= 7 ? '🎯' : '📖'}</div>
+        <h3 style="justify-content:center;margin:8px 0">Skor Evaluasi: ${sc} / ${Q.length} (${score100})</h3>
+        <p style="color:var(--ink-soft)">${m}</p>
+        <button class="btn btn-pri" id="re">🔄 Ulangi Evaluasi</button>
+      </div>`;
+    if (sc >= 8) { playSfx('win'); launchConfetti(); }
+    if (!progressState.quiz) { progressState.quiz = true; updateMissionProgress(); }
+    else { drawCertificate(); }
+    $('#re').onclick = () => { qi = 0; sc = 0; showQuiz(); };
+    return;
+  }
+  const q = Q[qi];
+  $('#quiz').innerHTML = `
+    <div style="font-size:13px;font-weight:800;color:var(--pri);margin-bottom:6px">SOAL ${qi + 1} DARI ${Q.length}</div>
+    <p style="font-weight:700;font-size:16.5px;margin-top:0">${q[0]}</p>
+    ${q[1].map((o, i) => `<button class="opt" data-i="${i}"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('')}
+    <div id="nx" style="margin-top:12px"></div>
+  `;
+  $$('#quiz .opt').forEach(b => {
+    b.onclick = () => {
+      const i = +b.dataset.i;
+      $$('#quiz .opt').forEach(x => x.disabled = true);
+      $$('#quiz .opt')[q[2]].classList.add('good');
+      if (i === q[2]) { sc++; playSfx('ok'); } else { b.classList.add('bad'); playSfx('bad'); }
+      $('#nx').innerHTML = `
+        <div class="tip info" style="margin:10px 0"><span class="tip-ico">💡</span><div><b>Pembahasan:</b> ${q[3]}</div></div>
+        <button class="btn btn-pri btn-sm" id="n">${qi + 1 < Q.length ? 'Soal Berikutnya →' : 'Lihat Nilai Akhir →'}</button>
+      `;
+      $('#n').onclick = () => { qi++; showQuiz(); };
+    };
+  });
+}
+showQuiz();
+
+/* Audio Summary (TTS) */
+$('#say').onclick = () => {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance($('#rtxt').innerText);
+    u.lang = 'id-ID';
+    u.onstart = () => $('#eq').classList.add('playing');
+    u.onend = () => $('#eq').classList.remove('playing');
+    u.onerror = () => $('#eq').classList.remove('playing');
+    $('#eq').classList.add('playing');
+    speechSynthesis.speak(u);
+  } catch (e) {
+    showToast('Browser tidak mendukung fitur suara.');
+  }
+};
+$('#stop').onclick = () => {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  $('#eq').classList.remove('playing');
+};
+
+/* Complex LKPD: 5 Misi Bertingkat, Battle Matrix, Inovasi & Auto-Save */
+const M = [
+  ['Misi 1 · Dasar', '', 'Cari berkas PDF “Sejarah Takalar” yang hanya dari situs pemerintah.', v => /filetype:pdf/i.test(v) && /site:/i.test(v)],
+  ['Misi 2 · Dasar', '', 'Cari berita “Kurikulum Merdeka” tetapi buang kata “SD”.', v => /-SD/i.test(v)],
+  ['Misi 3 · Menengah', 'mid', 'Cari frasa persis “SMA Negeri 3 Takalar Juara”.', v => /"[^"]*Takalar[^"]*"/i.test(v)],
+  ['Misi 4 · Kompleks (3+ Operator)', 'hard', 'Cari info "Beasiswa" ATAU "KIP Kuliah" format PDF dari situs .go.id atau .ac.id, kecualikan kata "SMP".', v => /\bOR\b/.test(v) && /filetype:pdf/i.test(v) && /site:(go\.id|ac\.id)/i.test(v) && /-SMP/i.test(v)],
+  ['Misi 5 · Investigasi Hoaks', 'hard', 'Buat rumus verifikasi klaim viral "libur sekolah cuaca ekstrem" hanya dari situs resmi pemerintah (.go.id).', v => /site:go\.id/i.test(v) && (/"[^"]+"/.test(v) || /libur/i.test(v))]
+];
+
+const misiSolved = new Set(JSON.parse(localStorage.getItem('dd_misi_ok') || '[]'));
+
+function updateMisiCount() {
+  const c = misiSolved.size;
+  $('#lkpd-misi-status').textContent = `${c} / ${M.length} Misi Terverifikasi`;
+  if (c >= 3 && !progressState.lkpd) { progressState.lkpd = true; updateMissionProgress(); }
+}
+
+$('#ms').innerHTML = M.map((m, i) => `
+  <div class="card misi-card ${misiSolved.has(i) ? 'solved' : ''}" id="mc${i}">
+    <span class="misi-lv ${m[1]}">${m[0]}</span><br>
+    <span style="color:var(--ink-soft)">${m[2]}</span>
+    <input class="inp mi" id="mi${i}" type="text" placeholder="Tulis rumus pencarianmu di sini..." style="font-family:var(--font-mono);font-size:14px">
+    <input class="inp mn" id="mn${i}" type="text" placeholder="Bukti link / judul sumber terpercaya yang ditemukan...">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+      <button class="btn btn-pri btn-sm t" data-i="${i}" type="button">Periksa & Uji di Google ↗</button>
+    </div>
+    <div class="fb" id="fb${i}">${misiSolved.has(i) ? '<span style="color:var(--sec)">✅ Misi sudah terverifikasi!</span>' : ''}</div>
+  </div>
+`).join('');
+updateMisiCount();
+
+/* Load & Persist all LKPD fields */
+const lkpdIds = [
+  'teamName', 'teamClass', 'role0', 'role1', 'role2', 'role3',
+  'battleTopic', 'battleNotes',
+  'b_g_q', 'b_g_u', 'b_g_d', 'b_g_n',
+  'b_b_q', 'b_b_u', 'b_b_d', 'b_b_n',
+  'b_y_q', 'b_y_u', 'b_y_d', 'b_y_n',
+  'b_a_q', 'b_a_u', 'b_a_d', 'b_a_n',
+  'inoTopic', 'inoScore', 'inoQuery', 'inoSource'
+];
+lkpdIds.forEach(id => {
+  const el = $('#' + id);
+  if (!el) return;
+  el.value = localStorage.getItem('dd_' + id) || '';
+  const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+  el.addEventListener(ev, () => localStorage.setItem('dd_' + id, el.value));
+});
+
+$$('.mi').forEach((inp, i) => {
+  inp.value = localStorage.getItem('dd_m' + i) || '';
+  inp.oninput = () => localStorage.setItem('dd_m' + i, inp.value);
+});
+$$('.mn').forEach((inp, i) => {
+  inp.value = localStorage.getItem('dd_mn' + i) || '';
+  inp.oninput = () => localStorage.setItem('dd_mn' + i, inp.value);
+});
+
+$$('#ms .t').forEach(b => {
+  b.onclick = () => {
+    const i = +b.dataset.i;
+    const v = $('#mi' + i).value.trim();
+    if (!v) {
+      $('#fb' + i).innerHTML = '<span style="color:var(--warn)">⚠️ Tulis rumus pencarian terlebih dahulu.</span>';
+      return;
+    }
+    const pass = M[i][3](v);
+    if (pass) {
+      misiSolved.add(i);
+      localStorage.setItem('dd_misi_ok', JSON.stringify([...misiSolved]));
+      $('#mc' + i).classList.add('solved');
+      updateMisiCount();
+      $('#fb' + i).innerHTML = '<span style="color:var(--sec)">✅ Rumusmu sudah sesuai misi! Jangan lupa catat sumber validnya.</span>';
+    } else {
+      $('#fb' + i).innerHTML = '<span style="color:var(--acc)">💡 Belum pas. Periksa kembali syarat operator misi ini di Lembar Kode Rahasia.</span>';
+    }
+    window.open('https://www.google.com/search?q=' + encodeURIComponent(v), '_blank', 'noopener');
+  };
+});
+
+/* Live Operator Syntax Detector for Innovation Challenge */
+function detectInoOps() {
+  const q = ($('#inoQuery')?.value || '').trim();
+  const checks = [
+    ['"frasa"', /"[^"]+"/],
+    ['-minus', /(^|\s)-\S+/],
+    ['site:', /\bsite:\S+/i],
+    ['filetype:', /\bfiletype:\S+/i],
+    ['OR', /\bOR\b/]
+  ];
+  let count = 0;
+  $('#ino-pills').innerHTML = checks.map(([lbl, rx]) => {
+    const hit = rx.test(q);
+    if (hit) count++;
+    return `<span class="op-pill ${hit ? 'hit' : ''}">${hit ? '✓ ' : ''}${lbl}</span>`;
+  }).join('');
+  if (!q) {
+    $('#ino-msg').textContent = '';
+  } else if (count >= 3) {
+    $('#ino-msg').innerHTML = `<span style="color:var(--sec)">🏆 Hebat! Terdeteksi ${count} jenis operator (memenuhi syarat minimal 3 operator).</span>`;
+  } else {
+    $('#ino-msg').innerHTML = `<span style="color:var(--warn)">⚡ Baru ${count} operator terdeteksi — tambahkan minimal ${3 - count} operator lagi.</span>`;
+  }
+}
+$('#inoQuery').addEventListener('input', detectInoOps);
+detectInoOps();
+
+$('#ino-test').onclick = () => {
+  const q = $('#inoQuery').value.trim();
+  if (!q) { showToast('⚠️ Isi rumus inovasi terlebih dahulu!'); return; }
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+};
+
+$('#print-lkpd').onclick = () => window.print();
+
+$('#copy-lkpd').onclick = () => {
+  const v = id => ($('#' + id)?.value || '-').trim() || '-';
+  const report = [
+    '=== LAPORAN LKPD DETEKTIF DIGITAL ===',
+    `Kelompok : ${v('teamName')} | Kelas : ${v('teamClass')}`,
+    `Anggota  : Commander=${v('role0')}, Prompt=${v('role1')}, FactChecker=${v('role2')}, Storyteller=${v('role3')}`,
+    '',
+    '--- TAHAP 2: MISI PENCARIAN ---',
+    ...M.map((m, i) => `${m[0]}: ${v('mi' + i)} | Bukti: ${v('mn' + i)}`),
+    '',
+    `--- TAHAP 3: SEARCH ENGINE BATTLE (Topik: ${v('battleTopic')}) ---`,
+    `Google     : ${v('b_g_q')} | URL: ${v('b_g_u')} | Domain: ${v('b_g_d')} | Catatan: ${v('b_g_n')}`,
+    `Bing       : ${v('b_b_q')} | URL: ${v('b_b_u')} | Domain: ${v('b_b_d')} | Catatan: ${v('b_b_n')}`,
+    `Yahoo      : ${v('b_y_q')} | URL: ${v('b_y_u')} | Domain: ${v('b_y_d')} | Catatan: ${v('b_y_n')}`,
+    `AI Chatbot : ${v('b_a_q')} | URL: ${v('b_a_u')} | Rujukan: ${v('b_a_d')} | Halusinasi: ${v('b_a_n')}`,
+    `Kesimpulan : ${v('battleNotes')}`,
+    '',
+    '--- TAHAP 4: TANTANGAN INOVASI (3+ OPERATOR) ---',
+    `Topik Favorit : ${v('inoTopic')}`,
+    `Rumus         : ${v('inoQuery')}`,
+    `Sumber Valid  : ${v('inoSource')} (Skor Validitas: ${v('inoScore')})`
+  ].join('\n');
+  navigator.clipboard?.writeText(report).then(() => showToast('📋 Laporan LKPD lengkap disalin!'));
+};
+
+/* Rubric Calculator & Self-Reflection Auto-Save */
+const rubScores = [0, 0, 0, 0];
+$$('.rub-btn').forEach(btn => {
+  btn.onclick = () => {
+    const r = +btn.dataset.r, v = +btn.dataset.v;
+    rubScores[r] = v;
+    $$(`.rub-btn[data-r="${r}"]`).forEach(x => x.classList.remove('on'));
+    btn.classList.add('on');
+    const sum = rubScores.reduce((a, b) => a + b, 0);
+    const val100 = Math.round((sum / 12) * 100);
+    $('#rub-score').textContent = `Nilai: ${val100} (${sum} / 12 Poin)`;
+    const pred = val100 >= 85 ? '🏆 Sangat Baik (A)' : val100 >= 70 ? '👍 Baik (B)' : val100 >= 55 ? '⚡ Cukup (C)' : '📚 Perlu Bimbingan';
+    $('#rub-grade').textContent = pred;
+  };
+});
+
+['ref0', 'ref1', 'ref2', 'ref3'].forEach(id => {
+  const el = $('#' + id);
+  el.checked = localStorage.getItem('dd_' + id) === '1';
+  el.closest('.chk').classList.toggle('checked', el.checked);
+  el.onchange = () => {
+    el.closest('.chk').classList.toggle('checked', el.checked);
+    localStorage.setItem('dd_' + id, el.checked ? '1' : '0');
+  };
+});
+$('#refNote').value = localStorage.getItem('dd_refNote') || '';
+$('#refNote').oninput = e => localStorage.setItem('dd_refNote', e.target.value);
+
+/* Digital Certificate Canvas Generator */
+$('#certName').value = localStorage.getItem('dd_cert_name') || '';
+$('#certClass').value = localStorage.getItem('dd_cert_cls') || '';
+function drawCertificate() {
+  const cvs = $('#certCanvas');
+  if (!cvs) return;
+  const ctx = cvs.getContext('2d');
+  const W = cvs.width, H = cvs.height;
+  const name = ($('#certName').value || 'Nama Agen Detektif').trim();
+  const cls = ($('#certClass').value || 'Kelas X · SMA Negeri 3 Takalar').trim();
+  const done = Object.values(progressState).filter(Boolean).length;
+  const rank = getRankInfo(done)[2];
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#14133a');
+  grad.addColorStop(0.55, '#2b2478');
+  grad.addColorStop(1, '#056b69');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle decorative border
+  ctx.strokeStyle = 'rgba(165, 243, 252, 0.35)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(28, 28, W - 56, H - 56);
+  ctx.strokeStyle = 'rgba(252, 211, 77, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(42, 42, W - 84, H - 84);
+
+  // Header
+  ctx.fillStyle = '#a5f3fc';
+  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('AKADEMI LITERASI DIGITAL · INFORMATIKA FASE E', W / 2, 112);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 46px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('SERTIFIKAT DETEKTIF DIGITAL', W / 2, 174);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.78)';
+  ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Diberikan dengan bangga kepada:', W / 2, 245);
+
+  // Student Name
+  ctx.fillStyle = '#fde68a';
+  ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(name, W / 2, 315);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(cls, W / 2, 360);
+
+  // Stats Box
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+  ctx.fillRect(150, 410, W - 300, 140);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+  ctx.strokeRect(150, 410, W - 300, 140);
+
+  ctx.fillStyle = '#5eead4';
+  ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(`Pangkat: ${rank}`, W / 2, 462);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(`Progres Misi: ${done}/6  ·  Skor Game Tertinggi: ${lastGameScore} XP  ·  Evaluasi Kuis: ${lastQuizScore}/100`, W / 2, 512);
+
+  // Footer Signature
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Penyusun Modul: Naila Nafisah  ·  SMA Negeri 3 Takalar', W / 2, 650);
+  ctx.fillStyle = '#a5f3fc';
+  ctx.font = 'italic 17px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('“Google itu pintar, tapi kamu harus lebih pintar memerintahnya.”', W / 2, 690);
+}
+$('#certName').oninput = e => { localStorage.setItem('dd_cert_name', e.target.value); drawCertificate(); };
+$('#certClass').oninput = e => { localStorage.setItem('dd_cert_cls', e.target.value); drawCertificate(); };
+$('#certGen').onclick = () => { drawCertificate(); playSfx('ok'); showToast('🏅 Sertifikat diperbarui!'); };
+$('#certDl').onclick = () => {
+  drawCertificate();
+  const a = document.createElement('a');
+  a.download = 'Sertifikat-Detektif-Digital.png';
+  a.href = $('#certCanvas').toDataURL('image/png');
+  a.click();
+  showToast('⬇️ Sertifikat PNG diunduh!');
+};
+drawCertificate();
+
+/* Searchable Glossary */
+const G = [
+  ['Mesin Pencari (Search Engine)', 'Layanan web untuk mencari informasi berdasarkan kata kunci.'],
+  ['Peramban Web (Web Browser)', 'Aplikasi untuk mengakses dan menampilkan halaman web.'],
+  ['Kata Kunci (Keyword)', 'Kata atau frasa yang diketik pada kolom pencarian.'],
+  ['Operator Pencarian', 'Simbol atau perintah khusus untuk mempersempit hasil pencarian.'],
+  ['Operator Logika', 'AND, OR, dan tanda minus yang menggabungkan atau mengecualikan kata kunci.'],
+  ['site:', 'Membatasi hasil pada situs atau domain tertentu.'],
+  ['filetype:', 'Mencari dokumen dengan format berkas tertentu.'],
+  ['intitle: & inurl:', 'Operator lanjutan untuk mewajibkan kata muncul di judul halaman atau di alamat URL.'],
+  ['after: / before:', 'Operator filter waktu untuk membatasi tahun terbit halaman atau artikel.'],
+  ['Domain', 'Bagian akhir alamat situs yang menunjukkan jenis lembaga (.go.id, .ac.id, .edu).'],
+  ['Phishing', 'Penipuan digital yang menyamarkan link atau situs palsu mirip lembaga resmi untuk mencuri data.'],
+  ['Jejak Digital (Digital Footprint)', 'Rekaman aktivitas online, baik aktif (unggahan/komentar) maupun pasif (cookies/riwayat).'],
+  ['2FA (Autentikasi Dua Faktor)', 'Lapisan keamanan tambahan berupa kode OTP atau aplikasi autentikator selain kata sandi.'],
+  ['Hoaks', 'Informasi palsu atau menyesatkan yang disebarkan seolah-olah benar.'],
+  ['Halusinasi AI', 'Jawaban AI yang meyakinkan tetapi keliru atau dikarang.'],
+  ['Validitas Sumber', 'Tingkat keandalan sumber berdasarkan penulis, lembaga, dan bukti.']
+];
+function renderGlossary(filter = '') {
+  const q = filter.toLowerCase().trim();
+  const list = G.filter(g => g[0].toLowerCase().includes(q) || g[1].toLowerCase().includes(q));
+  $('#gl').innerHTML = list.length
+    ? list.map(g => `<details><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('')
+    : '<div class="card" style="color:var(--ink-soft)">Istilah tidak ditemukan.</div>';
+}
+$('#gsearch').oninput = e => renderGlossary(e.target.value);
+renderGlossary();
+</script>
+</body>
+</html>
